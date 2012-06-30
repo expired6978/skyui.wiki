@@ -1,0 +1,202 @@
+
+[center][img]http://www.skyrimnexus.com/downloads/images/3575-1-1323804616.png[/img][/center]
+[center][b]Team:[/b] snakster, T3T, Mardoxx
+[b]Contributors:[/b] ianpatt, behippo, gibbed, Gopher, GreatClone, Indie, Kratos
+
+[b]Current Version: [color=#7cbeff]2.2[/color][/b]
+[b][color=#7cbeff]LAST UPDATE ON MARCH 2nd 2012[/color][/b]
+For a list of recent changes, click the version number on top of this page.
+
+
+[youtube]MdDU8loGB1I[/youtube]
+[/center]
+
+[center][img]http://www.skyrimnexus.com/downloads/images/3575-1-1323885625.png[/img]
+The [url=http://skse.silverlock.org]Skyrim Script Extender (SKSE)[/url], Version 1.4.10 (or newer) is [b]REQUIRED[/b] to run SkyUI.
+
+The [url=http://skyrimnexus.com/content/modmanager]Nexus Mod Manager (NMM)[/url] is [b]RECOMMENDED[/b] for properly installing SkyUI.
+
+
+If you like the Celtic icon theme, you get the latest icon set directly from the author at [url=http://www.skyrimnexus.com/downloads/file.php?id=3979]GreatClone Celtic Icons[/url].
+(optional)
+
+
+In case you have any problems or questions, please take a look at the [color=#7cbeff]Troubleshooting[/color] and [color=#7cbeff]FAQ[/color] sections at the bottom of this description page first.
+[/center]
+
+
+[center][img]http://www.skyrimnexus.com/downloads/images/3575-2-1323876488.png[/img][/center]
+SkyUI is mod that aims to improve Skyrim's User Interface by making it easier to use with mouse and keyboard, less wasteful of available screen space and nicer to look at.
+
+We do all that while keeping true to the style of the original UI, so new and old components are integrated seamlessly.
+
+It is not our goal to re-create the complete interface from scratch. Instead we try to identify and change areas that need improvement, while leaving the things that are already good alone.
+
+Further general objectives and design concepts are:
+[list]
+[*] Finding a good balance between 'dumbed down' and 'information overkill'.
+
+[*] Easy installation and setup by providing a user-friendly installer with the Nexus Mod Manager.
+
+[*] Great customization support by using a separate configuration file.
+
+[*] Blending features in as good as possible - players shouldn't feel reminded that they're using a mod.
+[/list]
+
+Since improving the whole UI is a big undertaking, we release only single menus at a time as we make progress.
+The following sections give an overview of what's included so far, as well as what we plan to address next.
+
+
+[center][img]http://www.skyrimnexus.com/downloads/images/3575-1-1323875765.png[/img][/center][img=right]http://www.skyrimnexus.com/downloads/images/3575-1-1323874995.png[/img]
+The player inventory has been changed from the original two-list-layout to a single big panel. Included features:
+[list]
+[*] Icons to replace the text-based category column. Selectable from 3 different icon themes (curved, straight, Celtic).
+
+[*] Mini icons for each item type.
+
+[*] Smaller fonts, so more entries can be displayed at once.
+
+[*] Extra columns to include additional item information. Examples are weight and value in general, and damage or armor rating for specific categories.
+
+[*] Sortable columns to order items by a specific stat. Multi-state columns to sort by value/weight ratio, and to quickly quickly single out equipped, stolen, enchanted or poisoned items.
+
+[*] Additional status icons to flag stolen, enchanted and poisoned items.
+
+[*] Full-text search through the inventory.
+
+[*] Intuitive and efficient keyboard navigation, as well as support for controllers.
+
+[*] Support for exotic resolutions. Tested from 800x600 to 5760x2160.
+
+[*] Fully configurable column layout and text formatting.
+[/list]
+
+
+[center][img]http://www.skyrimnexus.com/downloads/images/3575-2-1325977674.png[/img][/center][img=center]http://www.skyrimnexus.com/downloads/images/3575-1-1325981025.png[/img]
+The barter and container menus use a panel similar to the new player inventory, including all its features like sorting and searching.
+
+A tab bar at the bottom of the item list is used to toggle between the player and vendor/container views.
+
+
+[center][img]http://www.skyrimnexus.com/downloads/images/3575-1-1323877799.png[/img][/center][img=center]http://www.skyrimnexus.com/downloads/images/3575-1-1326023247.png[/img]
+The magic menu layout has been adapted to fit with the other new menus as well. The panel is now at the left side for a consistent look and feel.
+
+Mini icons for each magic type make it easy to identify them in combined views, and new sorting options will prove especially useful for spellcasters:
+[list]
+[*] Organize spells by skill level, school and spell cost.
+
+[*] Sort dragon shouts by level and recovery time.
+
+[*] List active effects by source and remaining time.
+[/list]
+
+
+[center][img]http://www.skyrimnexus.com/downloads/images/3575-1-1325977672.png[/img][/center]
+Coming next.
+
+
+
+
+
+
+[center][img]http://www.skyrimnexus.com/downloads/images/3575-1-1323876487.png[/img][/center]
+[b]We recommend using the Nexus Mod Manager to install SkyUI.[/b]
+It will try not to interfere with any pre-installed font mods, and you'll be able to select the category icon theme you want to use from the installer.
+
+Gopher made a video tutorial, describing the installation of SkyUI and all requirements in great detail:
+
+[youtube]0dZl5Iujsbk[/youtube]
+
+If you prefer text instructions:
+
+[b][size=4]Automatic Download with NMM[/size][/b]
+[list]
+[*] Click the [color=#7cbeff]Download with manager[/color] button on top of the file.
+
+[*] SkyUI will appear in in NMM's [color=#7cbeff]Mods[/color] list once it's downloaded. Double-click the [color=#7cbeff]SkyUI[/color] entry to [color=#7cbeff]Activate[/color] it.
+
+[*] In the installer window, select a custom icon theme if you want to, then click [color=#7cbeff]Install[/color]. If you are prompted to overwrite anything, click [color=#7cbeff]Yes to All[/color].
+
+[*] Done!
+[/list]
+
+  [b][size=4]OR[/size][/b]
+
+[b][size=4]Manual Download with NMM[/size][/b]
+[list]
+[*] Start NMM and click on [color=#7cbeff]Mods[/color].
+
+[*] In the left icon bar, click on [color=#7cbeff]Add Mod From File[/color] and select the downloaded archive file.
+
+[*] SkyUI will now appear in the list. Double-click to [color=#7cbeff]Activate[/color] it.
+
+[*] In the installer window, select a custom icon theme if you want to, then click [color=#7cbeff]Install[/color]. If you are prompted to overwrite anything, click [color=#7cbeff]Yes to All[/color].
+
+[*] Done!
+[/list]
+
+  [b][size=4]OR[/size][/b]
+
+[b][size=4]Manual Installation without NMM[/size][/b]
+[list]
+[*] Locate the [color=#7cbeff]Data/[/color] folder in your Skyrim [color=#7cbeff]installation directory[/color]. Typically it's found at [color=#7cbeff]Program Files/Steam/steamapps/common/skyrim/Data/[/color].
+
+[*] Extract the contents of the downloaded archive file to your [color=#7cbeff]Data/[/color] folder. If you are asked to overwrite anything, confirm it.
+
+[i]In case you want to use a custom icon theme:[/i]
+[*] Locate the [color=#7cbeff]Data/SkyUI Extras/[/color] folder. In there, pick a theme sub-folder and copy [color=#7cbeff]skyui_icons_cat.swf[/color] and [color=#7cbeff]skyui_icons_inv.swf[/color] to [color=#7cbeff]Data/Interface/skyui/[/color].
+
+[*] Done!
+[/list]
+
+[center][img]http://www.skyrimnexus.com/downloads/images/3575-2-1323877800.png[/img][/center]
+[b]Problem[/b]: There's a message on my screen, telling me that I'm missing the Skyrim Script Extender (SKSE). What do I have to do?
+
+There are two things that can cause this:
+[b]1.[/b] You didn't install the Skyrim Script Extender (or you installed it incorrectly). Get it from [url=http://skse.silverlock.org]here[/url] and follow the instructions there.
+		
+[b]2.[/b] Everything was fine before, then Skyrim was patched to a new version and the message started appearing.
+This is because each new patch also requires an update of SKSE. So just you'll just have to wait until that is released, then get the new version and everything should be back to normal.
+
+
+[b]Problem[/b]: There are dollar signs ($) in front of all words in the main menu (and in lots of other places, too)!
+
+This happens if you accidently removed [color=#7cbeff]Data/Interface/Translate_*.txt[/color].
+The downloaded SkyUI archive contains an original version of that file in [color=#7cbeff]SkyUI Extras/Original Translates/[/color]. So just copy the file matching your language from there back to [color=#7cbeff]Data/Interface/[/color].
+
+
+[b]Problem[/b]: I changed something in skyui.cfg, now it's not working anymore.
+
+If you made a mistake in the config, SkyUI may stop working. In this case, just revert back to the original config from the downloaded SkyUI archive.
+
+
+[center][img]http://www.skyrimnexus.com/downloads/images/3575-3-1323877800.png[/img][/center]
+[b]Question[/b]: Do you support older versions of the game?
+
+No. SkyUI requires the Skyrim Script Extender to be fully functional, which in turn requires you to have the latest version of the game. If SKSE could not be detected, a warning message will be displayed. The purpose of this message is not harassment, but to warn users that SKSE was not installed correctly, and to avoid false bug reports that would otherwise result from this.
+
+
+[b]Question[/b]: How do I switch between tabs in the container/barter menu with a controller or the keyboard?
+
+Controller: BACK button
+Keyboard: Left ALT key
+
+
+[b]Question[/b]: What's the meaning of the small icons after the item name in the inventory?
+
+Yellow star: Favorite
+Diamond: Best item in class
+Red hand: Stolen
+Blue bolt: Enchanted
+Green drop: Poisoned
+
+
+[b]Question[/b]: Can you add the ability to sort by the value/weight ratio, or move equipped items to the top?
+
+These features are already included. To sort by V/W, click the VALUE column to toggle it's state. To move equipped items to the top, click the NAME column.
+If you want a permanent V/W column, copy the skyui.cfg from [color=#7cbeff]SkyUI Extras/Configs/ValueWeight Column/[/color] in the downloaded .7z archive to [color=#7cbeff]Data/Interface/[/color] in your skyrim install location.
+
+
+[b]Question[/b]: Can I install SkyUI with Wyre Bash?
+
+Yes, that's possible as well. Since version 2.1 SkyUI comes with a bundled BAIN Conversion file that will automatically convert the archive to a BAIN-friendlier format. An installation wizard is supported as well.
