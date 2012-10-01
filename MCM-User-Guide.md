@@ -8,6 +8,11 @@ This guide is aimed at modders that want to learn how to add custom config menus
 # II. Quick Tour
 
 # III. API Reference
+## Properties
+### `string property ModName auto`
+### `string[] property Pages auto`
+### `string property CurrentPage auto hidden`
+
 ## Events
 ### `event OnConfigRegister()`
 ### `event OnPageReset(string a_page)`
