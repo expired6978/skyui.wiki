@@ -96,5 +96,5 @@ Called when a key has been remapped.
 ### `function SetMenuDialogDefaultIndex(int a_value)`
 ### `function SetMenuDialogOptions(string[] a_options)`
 
-### `function SetColorDialogStartColor(int a_color)  
-function SetColorDialogDefaultColor(int a_color)`
+### `function SetColorDialogStartColor(int a_color)`
+### `function SetColorDialogDefaultColor(int a_color)`
