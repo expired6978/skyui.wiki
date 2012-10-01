@@ -32,33 +32,34 @@ Called when the config menu registered successfully.
 Called when a new page is selected, including the initial empty page.
 
 ### `event OnOptionHighlight(int a_option)`
-Called when the user highlights an option.
+Called when highlighting an option.
 
 ### `event OnOptionDefault(int a_option)`
+Called when resetting an option to its default value.
 
 ### `event OnOptionSelect(int a_option)`
-Called when the user selects a non-interactive option (Text, Toggle).
+Called when a non-interactive option has been selected.
 
 ### `event OnOptionSliderOpen(int a_option)`
-Called when the user selects a slider option.
+Called when a slider option has been selected.
 
 ### `event OnOptionSliderAccept(int a_option, float a_value)`
-Called when the user accepts a new slider value.
+Called when a new slider value has been accepted.
 
 ### `event OnOptionMenuOpen(int a_option)`
-Called when the user selects a menu option.
+Called when a menu option has been selected.
 
 ### `event OnOptionMenuAccept(int a_option, int a_index)`
-Called when the user accepts a new menu entry.
+Called when a menu entry has been accepted.
 
 ### `event OnOptionColorOpen(int a_option)`
-Called when the user selects a color option.
+Called when a color option has been selected.
 
 ### `event OnOptionColorAccept(int a_option, int a_color)`
-Called when the user accepts a new color.
+Called when a new color has been accepted.
 
 ### `event OnOptionKeyMapChange(int a_option, int a_keyCode)`
-Called when the user remaps a key.
+Called when a key has been remapped.
 
 ## Functions
 ### `function SetTitleText(string a_text)`
