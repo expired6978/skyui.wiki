@@ -7,4 +7,4 @@ This guide is aimed at modders that want to learn how to add custom config menus
 
 ## II. Quick Tour
 
-## III. Full API Reference
+## III. API Reference
