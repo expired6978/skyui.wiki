@@ -10,22 +10,55 @@ This guide is aimed at modders that want to learn how to add custom config menus
 # III. API Reference
 ## Properties
 ### `string property ModName auto`
+The name of your mod as it appears in the list on the left side of the control panel.  
+_(Usage)_  
+Set this in script properties panel in the Creation Kit.
+
 ### `string[] property Pages auto`
+The names of your sub-pages that appear after your mod has been selected.  
+_(Usage)_  
+Set these in the script properties in the Creation Kit.
+
 ### `string property CurrentPage auto hidden`
+Holds the name of the page that's currently active. **Do not modify this manually!**  
+_(Usage)_  
+Use this to get the active page name in events that aren't passed the page name as an argument.
 
 ## Events
 ### `event OnConfigRegister()`
+Called when the config menu registered successfully.
+
 ### `event OnPageReset(string a_page)`
+Called when a new page is selected, including the initial empty page.
+
 ### `event OnOptionHighlight(int a_option)`
+Called when the user highlights an option.
+
 ### `event OnOptionDefault(int a_option)`
+
 ### `event OnOptionSelect(int a_option)`
+Called when the user selects a non-interactive option (Text, Toggle).
+
 ### `event OnOptionSliderOpen(int a_option)`
+Called when the user selects a slider option.
+
 ### `event OnOptionSliderAccept(int a_option, float a_value)`
+Called when the user accepts a new slider value.
+
 ### `event OnOptionMenuOpen(int a_option)`
+Called when the user selects a menu option.
+
 ### `event OnOptionMenuAccept(int a_option, int a_index)`
+Called when the user accepts a new menu entry.
+
 ### `event OnOptionColorOpen(int a_option)`
+Called when the user selects a color option.
+
 ### `event OnOptionColorAccept(int a_option, int a_color)`
+Called when the user accepts a new color.
+
 ### `event OnOptionKeyMapChange(int a_option, int a_keyCode)`
+Called when the user remaps a key.
 
 ## Functions
 ### `function SetTitleText(string a_text)`
