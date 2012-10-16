@@ -29,37 +29,54 @@ Use this to get the active page name in events that aren't passed the page name 
 Called when the config menu registered successfully.
 
 ### `OnPageReset(string page)`
-Called when a new page is selected, including the initial empty page.
+Called when a new page is selected, including the initial empty page, in which case page is "".  
+_(Usage)_  
+Implement this event to add your options to the select page with the AddOption* functions. Each added option is assign an option ID (OID) that is unique for the current page.
 
 ### `OnOptionHighlight(int option)`
-Called when highlighting an option.
+Called when highlighting an option.  
+_(Usage)_  
+Use SetInfoText to show information about the currently highlighted option.
 
 ### `OnOptionDefault(int option)`
-Called when resetting an option to its default value.
+Called when resetting an option to its default value.  
+_(Usage)_  
+Reset any internal state of the selected option to its default value, then use Set*OptionValue and SetOptionFlags to apply the changes to the active page.
 
 ### `OnOptionSelect(int option)`
-Called when a non-interactive option has been selected.
+Called when a non-interactive option has been selected.  
+_(Usage)_  
+Modify the internal state of the selected option, then use Set*OptionValue and SetOptionFlags to apply the changes to the active page.
 
 ### `OnOptionSliderOpen(int option)`
 Called when a slider option has been selected.
 
 ### `OnOptionSliderAccept(int option, float value)`
-Called when a new slider value has been accepted.
+Called when a new slider value has been accepted.  
+_(Usage)_  
+Modify the internal state of the selected option, then use Set*OptionValue and SetOptionFlags to apply the changes to the active page.
 
 ### `OnOptionMenuOpen(int option)`
 Called when a menu option has been selected.
 
 ### `OnOptionMenuAccept(int option, int index)`
-Called when a menu entry has been accepted.
+Called when a menu entry has been accepted.  
+_(Usage)_  
+Modify the internal state of the selected option, then use Set*OptionValue and SetOptionFlags to apply the changes to the active page.
 
 ### `OnOptionColorOpen(int option)`
 Called when a color option has been selected.
 
 ### `OnOptionColorAccept(int option, int color)`
-Called when a new color has been accepted.
+Called when a new color has been accepted.  
+_(Usage)_  
+Modify the internal state of the selected option, then use Set*OptionValue and SetOptionFlags to apply the changes to the active page.
 
-### `OnOptionKeyMapChange(int option, int keyCode)`
-Called when a key has been remapped.
+### `OnOptionKeyMapChange(int option, int keyCode, string conflictControl = "", string conflictName = "")`
+Called when a key has been remapped.  
+_(Usage)_  
+Modify the internal state of the selected option, then use Set*OptionValue and SetOptionFlags to apply the changes to the active page.  
+It's up to you to decide what to do with the supplied conflictControl and conflictName arguments. Ei
 
 ## Functions
 ### `SetTitleText(string text)`
