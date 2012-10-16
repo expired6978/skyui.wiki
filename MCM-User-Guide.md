@@ -119,18 +119,53 @@ OnPageReset
 OnPageReset
 
 
-### `function SetTextOptionValue(int option, string value)`
-### `function SetToggleOptionValue(int option, bool checked)`
-### `function SetSliderOptionValue(int option, float value, string formatString = "")`
-### `function SetMenuOptionValue(int option, string value)`
-### `function SetColorOptionValue(int option, int color)`
-### `function SetKeyMapOptionValue(int option, int keyCode)`
+### `function SetTextOptionValue(int option, string value, bool noUpdate = false)`
+(_Context_)  
+OnOptionSelect, OnOptionDefault
+
+### `function SetToggleOptionValue(int option, bool checked, bool noUpdate = false)`
+(_Context_)  
+OnOptionSelect, OnOptionDefault
+
+### `function SetSliderOptionValue(int option, float value, string formatString = "", bool noUpdate = false)`
+(_Context_)  
+OnOptionSliderAccept, OnOptionDefault
+
+### `function SetMenuOptionValue(int option, string value, bool noUpdate = false)`
+(_Context_)  
+OnOptionMenuAccept, OnOptionDefault
+
+### `function SetColorOptionValue(int option, int color, bool noUpdate = false)`
+(_Context_)  
+OnOptionColorAccept, OnOptionDefault
+
+### `function SetKeyMapOptionValue(int option, int keyCode, bool noUpdate = false)`
+(_Context_)  
+OnOptionKeyMapChange, OnOptionDefault
+
+### `function SetOptionFlags(int option, int flags, bool noUpdate = false)`
+(_Context_)  
+OnOptionSelect, OnOptionSliderAccept, OnOptionMenuAccept, OnOptionColorAccept, OnOptionKeyMapChange, OnOptionDefault
 
 ### `function SetSliderDialogStartValue(float value)`
+(_Context_)  
+OnOptionSliderOpen
+
 ### `function SetSliderDialogDefaultValue(float value)`
+(_Context_)  
+OnOptionSliderOpen
+
 ### `function SetSliderDialogMinValue(float value)`
+(_Context_)  
+OnOptionSliderOpen
+
 ### `function SetSliderDialogMaxValue(float value)`
+(_Context_)  
+OnOptionSliderOpen
+
 ### `function SetSliderDialogInterval(float value)`
+(_Context_)  
+OnOptionSliderOpen
 
 ### `function SetMenuDialogStartIndex(int value)`
 ### `function SetMenuDialogDefaultIndex(int value)`
