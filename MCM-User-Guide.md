@@ -9,167 +9,180 @@ This guide is aimed at modders that want to learn how to add custom config menus
 
 # III. API Reference
 ## Properties
-### `string property ModName auto`
+### `string ModName`
 The name of your mod as it appears in the list on the left side of the control panel.  
 _(Usage)_  
-Set this in script properties panel in the Creation Kit.
+Set this in script properties panel in the Creation Kit, or in the script itself.
 
-### `string[] property Pages auto`
+### `string[] Pages`
 The names of your sub-pages that appear after your mod has been selected.  
 _(Usage)_  
-Set these in the script properties in the Creation Kit.
+Set these in the script properties in the Creation Kit, or in the script itself.
 
-### `string property CurrentPage auto hidden`
+### `string CurrentPage`
 Holds the name of the page that's currently active. **Do not modify this manually!**  
 _(Usage)_  
 Use this to get the active page name in events that aren't passed the page name as an argument.
 
 ## Events
-### `event OnConfigRegister()`
+### `OnConfigRegister()`
 Called when the config menu registered successfully.
 
-### `event OnPageReset(string page)`
+### `OnPageReset(string page)`
 Called when a new page is selected, including the initial empty page.
 
-### `event OnOptionHighlight(int option)`
+### `OnOptionHighlight(int option)`
 Called when highlighting an option.
 
-### `event OnOptionDefault(int option)`
+### `OnOptionDefault(int option)`
 Called when resetting an option to its default value.
 
-### `event OnOptionSelect(int option)`
+### `OnOptionSelect(int option)`
 Called when a non-interactive option has been selected.
 
-### `event OnOptionSliderOpen(int option)`
+### `OnOptionSliderOpen(int option)`
 Called when a slider option has been selected.
 
-### `event OnOptionSliderAccept(int option, float value)`
+### `OnOptionSliderAccept(int option, float value)`
 Called when a new slider value has been accepted.
 
-### `event OnOptionMenuOpen(int option)`
+### `OnOptionMenuOpen(int option)`
 Called when a menu option has been selected.
 
-### `event OnOptionMenuAccept(int option, int index)`
+### `OnOptionMenuAccept(int option, int index)`
 Called when a menu entry has been accepted.
 
-### `event OnOptionColorOpen(int option)`
+### `OnOptionColorOpen(int option)`
 Called when a color option has been selected.
 
-### `event OnOptionColorAccept(int option, int color)`
+### `OnOptionColorAccept(int option, int color)`
 Called when a new color has been accepted.
 
-### `event OnOptionKeyMapChange(int option, int keyCode)`
+### `OnOptionKeyMapChange(int option, int keyCode)`
 Called when a key has been remapped.
 
 ## Functions
-### `function SetTitleText(string text)`
+### `SetTitleText(string text)`
 Sets the title text of the control panel.  
 If the title isn't set with this function, it defaults to the name of the current page, or the mod name if no pages are defined.  
 
-### `function SetInfoText(string text)`
+### `SetInfoText(string text)`
 (_Context_)  
 OnOptionHighlight
 
-### `function SetCursorPosition(int position)`
+### `SetCursorPosition(int position)`
 (_Context_)  
 OnPageReset
 
-### `function SetCursorFillMode(int fillMode)`
+### `SetCursorFillMode(int fillMode)`
 (_Context_)  
 OnPageReset
 
-### `int function AddEmptyOption()`
+### `int AddEmptyOption()`
 (_Context_)  
 OnPageReset
 
-### `int function AddHeaderOption(string text, int flags = 0)`
+### `int AddHeaderOption(string text, int flags = 0)`
 (_Context_)  
 OnPageReset
 
-### `int function AddTextOption(string text, string value, int flags = 0)`
+### `int AddTextOption(string text, string value, int flags = 0)`
 (_Context_)  
 OnPageReset
 
-### `int function AddToggleOption(string text, bool checked, int flags = 0)`
+### `int AddToggleOption(string text, bool checked, int flags = 0)`
 (_Context_)  
 OnPageReset
 
-### `int function AddSliderOption(string text, float value, string formatString = "", int flags = 0)`
+### `int AddSliderOption(string text, float value, string formatString = "", int flags = 0)`
 (_Context_)  
 OnPageReset
 
-### `int function AddMenuOption(string text, string value, int flags = 0)`
+### `int AddMenuOption(string text, string value, int flags = 0)`
 (_Context_)  
 OnPageReset
 
-### `int function AddColorOption(string text, int color, int flags = 0)`
+### `int AddColorOption(string text, int color, int flags = 0)`
 (_Context_)  
 OnPageReset
 
-### `int function AddKeyMapOption(string text, int keyCode, int flags = 0)`
+### `int AddKeyMapOption(string text, int keyCode, int flags = 0)`
 (_Context_)  
 OnPageReset
 
-### `function LoadCustomContent(string source, float x = 0.0, float y = 0.0)`
+### `LoadCustomContent(string source, float x = 0.0, float y = 0.0)`
 (_Context_)  
 OnPageReset
 
-### `function UnloadCustomContent()`
+### `UnloadCustomContent()`
 (_Context_)  
 OnPageReset
 
 
-### `function SetTextOptionValue(int option, string value, bool noUpdate = false)`
+### `SetTextOptionValue(int option, string value, bool noUpdate = false)`
 (_Context_)  
 OnOptionSelect, OnOptionDefault
 
-### `function SetToggleOptionValue(int option, bool checked, bool noUpdate = false)`
+### `SetToggleOptionValue(int option, bool checked, bool noUpdate = false)`
 (_Context_)  
 OnOptionSelect, OnOptionDefault
 
-### `function SetSliderOptionValue(int option, float value, string formatString = "", bool noUpdate = false)`
+### `SetSliderOptionValue(int option, float value, string formatString = "", bool noUpdate = false)`
 (_Context_)  
 OnOptionSliderAccept, OnOptionDefault
 
-### `function SetMenuOptionValue(int option, string value, bool noUpdate = false)`
+### `SetMenuOptionValue(int option, string value, bool noUpdate = false)`
 (_Context_)  
 OnOptionMenuAccept, OnOptionDefault
 
-### `function SetColorOptionValue(int option, int color, bool noUpdate = false)`
+### `SetColorOptionValue(int option, int color, bool noUpdate = false)`
 (_Context_)  
 OnOptionColorAccept, OnOptionDefault
 
-### `function SetKeyMapOptionValue(int option, int keyCode, bool noUpdate = false)`
+### `SetKeyMapOptionValue(int option, int keyCode, bool noUpdate = false)`
 (_Context_)  
 OnOptionKeyMapChange, OnOptionDefault
 
-### `function SetOptionFlags(int option, int flags, bool noUpdate = false)`
+### `SetOptionFlags(int option, int flags, bool noUpdate = false)`
 (_Context_)  
 OnOptionSelect, OnOptionSliderAccept, OnOptionMenuAccept, OnOptionColorAccept, OnOptionKeyMapChange, OnOptionDefault
 
-### `function SetSliderDialogStartValue(float value)`
+### `SetSliderDialogStartValue(float value)`
 (_Context_)  
 OnOptionSliderOpen
 
-### `function SetSliderDialogDefaultValue(float value)`
+### `SetSliderDialogDefaultValue(float value)`
 (_Context_)  
 OnOptionSliderOpen
 
-### `function SetSliderDialogMinValue(float value)`
+### `SetSliderDialogMinValue(float value)`
 (_Context_)  
 OnOptionSliderOpen
 
-### `function SetSliderDialogMaxValue(float value)`
+### `SetSliderDialogMaxValue(float value)`
 (_Context_)  
 OnOptionSliderOpen
 
-### `function SetSliderDialogInterval(float value)`
+### `SetSliderDialogInterval(float value)`
 (_Context_)  
 OnOptionSliderOpen
 
-### `function SetMenuDialogStartIndex(int value)`
+### `SetMenuDialogStartIndex(int value)`
+(_Context_)  
+OnOptionMenuOpen
+
 ### `function SetMenuDialogDefaultIndex(int value)`
+(_Context_)  
+OnOptionMenuOpen
+
 ### `function SetMenuDialogOptions(string[] options)`
+(_Context_)  
+OnOptionMenuOpen
 
 ### `function SetColorDialogStartColor(int color)`
+(_Context_)  
+OnOptionColorOpen
+
 ### `function SetColorDialogDefaultColor(int color)`
+(_Context_)  
+OnOptionColorOpen
