@@ -1,6 +1,5 @@
 ### Version 1.0
 
-# III. API Reference
 ## Properties
 ### `string ModName`
 The name of your mod as it appears in the list on the left side of the control panel.
