@@ -1,3 +1,5 @@
+### Version 1.0
+
 # III. API Reference
 ## Properties
 ### `string ModName`
