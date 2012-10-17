@@ -105,7 +105,7 @@ If the title is not set with this function, it defaults to the name of the curre
 ### `SetInfoText(string text)`
 Sets the text for the info text field below the option panel. Use \n to start a new line.
 
-_Context:_ 
+_Context:_  
 **OnOptionHighlight**
 
 ### `SetCursorPosition(int position)`
@@ -113,7 +113,7 @@ Sets the position of the cursor used for **Add\*Option**.
 The options are displayed in a grid with 2 columns and 64 rows, with a total of 128 cells. They are indexed 0 to 127, left-to-right, top-to-bottom. So the top-left cell is position 0, the top-right cell is position 1, the bottom-left cell is position 126, the bottom-right cell is position 127.  
 Default cursor position is 0 (top-left).
 
-_Context:_ 
+_Context:_  
 **OnPageReset**
 
 ### `SetCursorFillMode(int fillMode)`
@@ -122,125 +122,125 @@ Valid modes are **LEFT\_TO\_RIGHT** and **TOP\_TO\_BOTTOM**.
 For **LEFT\_TO\_RIGHT**, the fill order is n, n+1, n+2, ..., i.e. fill up the current row, then move to the next one.  
 For **TOP\_TO\_BOTTOM**, the fill order is n, n+2, n+4, ..., i.e. fill the next entry in the current column.
 
-_Context:_ 
+_Context:_  
 **OnPageReset**
 
 ### `int AddEmptyOption()`
 Adds an empty option, which can be used for padding instead of manually re-positioning the cursor.
 
-_Context:_ 
+_Context:_  
 **OnPageReset**
 
 ### `int AddHeaderOption(string text, int flags = 0)`
 Adds a header option to group several options together.
 
-_Context:_ 
+_Context:_  
 **OnPageReset**
 
 ### `int AddTextOption(string text, string value, int flags = 0)`
 Adds a generic **text**/**value** option.  
 For valid flags, see **SetOptionFlags**.
 
-_Context:_ 
+_Context:_  
 **OnPageReset**
 
 ### `int AddToggleOption(string text, bool checked, int flags = 0)`
 Adds a check box option that can be toggled on and off. **checked** sets the initial state.  
 For valid flags, see **SetOptionFlags**.
 
-_Context:_ 
+_Context:_  
 **OnPageReset**
 
 ### `int AddSliderOption(string text, float value, string formatString = "", int flags = 0)`
 
-_Context:_ 
+_Context:_  
 **OnPageReset**
 
 ### `int AddMenuOption(string text, string value, int flags = 0)`
 
-_Context:_ 
+_Context:_  
 **OnPageReset**
 
 ### `int AddColorOption(string text, int color, int flags = 0)`
-_Context:_ 
+_Context:_  
 **OnPageReset**
 
 ### `int AddKeyMapOption(string text, int keyCode, int flags = 0)`
-_Context:_ 
+_Context:_  
 **OnPageReset**
 
 ### `LoadCustomContent(string source, float x = 0.0, float y = 0.0)`
-_Context:_ 
+_Context:_  
 **OnPageReset**
 
 ### `UnloadCustomContent()`
-_Context:_ 
+_Context:_  
 **OnPageReset**
 
 ### `SetTextOptionValue(int option, string value, bool noUpdate = false)`
-_Context:_ 
+_Context:_  
 **OnOptionSelect**, **OnOptionDefault**
 
 ### `SetToggleOptionValue(int option, bool checked, bool noUpdate = false)`
-_Context:_ 
+_Context:_  
 **OnOptionSelect**, **OnOptionDefault**
 
 ### `SetSliderOptionValue(int option, float value, string formatString = "", bool noUpdate = false)`
-_Context:_ 
+_Context:_  
 **OnOptionSliderAccept**, **OnOptionDefault**
 
 ### `SetMenuOptionValue(int option, string value, bool noUpdate = false)`
-_Context:_ 
+_Context:_  
 **OnOptionMenuAccept**, **OnOptionDefault**
 
 ### `SetColorOptionValue(int option, int color, bool noUpdate = false)`
-_Context:_ 
+_Context:_  
 **OnOptionColorAccept**, **OnOptionDefault**
 
 ### `SetKeyMapOptionValue(int option, int keyCode, bool noUpdate = false)`
-_Context:_ 
+_Context:_  
 **OnOptionKeyMapChange**, **OnOptionDefault**
 
 ### `SetOptionFlags(int option, int flags, bool noUpdate = false)`
-_Context:_ 
+_Context:_  
 **OnOptionSelect**, **OnOptionSliderAccept**, **OnOptionMenuAccept**, **OnOptionColorAccept**, **OnOptionKeyMapChange**, **OnOptionDefault**
 
 ### `SetSliderDialogStartValue(float value)`
-_Context:_ 
+_Context:_  
 **OnOptionSliderOpen**
 
 ### `SetSliderDialogDefaultValue(float value)`
-_Context:_ 
+_Context:_  
 **OnOptionSliderOpen**
 
 ### `SetSliderDialogMinValue(float value)`
-_Context:_ 
+_Context:_  
 **OnOptionSliderOpen**
 
 ### `SetSliderDialogMaxValue(float value)`
-_Context:_ 
+_Context:_  
 **OnOptionSliderOpen**
 
 ### `SetSliderDialogInterval(float value)`
-_Context:_ 
+_Context:_  
 **OnOptionSliderOpen**
 
 ### `SetMenuDialogStartIndex(int value)`
-_Context:_ 
+_Context:_  
 **OnOptionMenuOpen**
 
 ### `function SetMenuDialogDefaultIndex(int value)`
-_Context:_ 
+_Context:_  
 **OnOptionMenuOpen**
 
 ### `function SetMenuDialogOptions(string[] options)`
-_Context:_ 
+_Context:_  
 **OnOptionMenuOpen**
 
 ### `function SetColorDialogStartColor(int color)`
-_Context:_ 
+_Context:_  
 **OnOptionColorOpen**
 
 ### `function SetColorDialogDefaultColor(int color)`
-_Context:_ 
+_Context:_  
 **OnOptionColorOpen**
