@@ -15,7 +15,7 @@ The name of your mod as it appears in the list on the left side of the control p
 _Usage:_  
 Set this in script properties panel in the Creation Kit, or in the script itself.
 
-### `string[] Pages`
+#### `string[] Pages`
 The names of your sub-pages that appear after your mod has been selected.
 
 _Usage:_ Set these in the script properties in the Creation Kit, or in the script itself.
