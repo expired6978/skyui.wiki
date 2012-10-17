@@ -117,7 +117,7 @@ _Context:_
 **OnPageReset**
 
 ### `SetCursorFillMode(int fillMode)`
-Sets the fill direction of the cursor used for Add*Option.  
+Sets the fill direction of the cursor used for **Add\*Option**.  
 Valid modes are **LEFT\_TO\_RIGHT** and **TOP\_TO\_BOTTOM**.  
 For **LEFT\_TO\_RIGHT**, the fill order is n, n+1, n+2, ..., i.e. fill up the current row, then move to the next one.  
 For **TOP\_TO\_BOTTOM**, the fill order is n, n+2, n+4, ..., i.e. fill the next entry in the current column.
