@@ -31,7 +31,7 @@ Called when the config menu registered successfully.
 ### `OnPageReset(string page)`
 Called when a new page is selected, including the initial empty page, in which case page is "".  
 _(Usage)_  
-Implement this event to add your options to the select page with the AddOption* functions. Each added option is assign an option ID (OID) that is unique for the current page.
+Use AddOption* to add options to the current page. Each added option is assign an option ID (OID), which is unique for the current page.
 
 ### `OnOptionHighlight(int option)`
 Called when highlighting an option.  
@@ -49,7 +49,9 @@ _(Usage)_
 Modify the internal state of the selected option, then use Set*OptionValue and SetOptionFlags to apply the changes to the active page.
 
 ### `OnOptionSliderOpen(int option)`
-Called when a slider option has been selected.
+Called when a slider option has been selected.  
+_(Usage)_  
+Set the slider parameters for the selected option with SetSliderDialog*
 
 ### `OnOptionSliderAccept(int option, float value)`
 Called when a new slider value has been accepted.  
@@ -57,7 +59,9 @@ _(Usage)_
 Modify the internal state of the selected option, then use Set*OptionValue and SetOptionFlags to apply the changes to the active page.
 
 ### `OnOptionMenuOpen(int option)`
-Called when a menu option has been selected.
+Called when a menu option has been selected.  
+_(Usage)_  
+Set the menu parameters for the selected option with SetMenuDialog*
 
 ### `OnOptionMenuAccept(int option, int index)`
 Called when a menu entry has been accepted.  
@@ -65,7 +69,9 @@ _(Usage)_
 Modify the internal state of the selected option, then use Set*OptionValue and SetOptionFlags to apply the changes to the active page.
 
 ### `OnOptionColorOpen(int option)`
-Called when a color option has been selected.
+Called when a color option has been selected.  
+_(Usage)_  
+Set the color swatch parameters for the selected option with SetColorDialog*
 
 ### `OnOptionColorAccept(int option, int color)`
 Called when a new color has been accepted.  
@@ -74,40 +80,54 @@ Modify the internal state of the selected option, then use Set*OptionValue and S
 
 ### `OnOptionKeyMapChange(int option, int keyCode, string conflictControl = "", string conflictName = "")`
 Called when a key has been remapped.  
+If a the mapped key is already in use by another control, the conflictControl parameter contains the name of that control. Otherwise, conflictControl is "". If the conflicting control is used by another config menu, conflictName contains the ModName property of that mod. Otherwise, if it's a vanilla control, conflictName is "".
 _(Usage)_  
-Modify the internal state of the selected option, then use Set*OptionValue and SetOptionFlags to apply the changes to the active page.  
-It's up to you to decide what to do with the supplied conflictControl and conflictName arguments. Ei
+Modify the internal state of the selected option, then use Set*OptionValue and SetOptionFlags to apply the changes to the active page. It's up to you to react to any conflicts by checking the conflictControl and conflictName arguments.
 
 ## Functions
 ### `SetTitleText(string text)`
 Sets the title text of the control panel.  
-If the title isn't set with this function, it defaults to the name of the current page, or the mod name if no pages are defined.  
+If the title is not set with this function, it defaults to the name of the current page, or the mod name if no pages are defined.  
 
 ### `SetInfoText(string text)`
+Sets the text for the info textfield below the option panel. Use \n to start a new line.  
 (_Context_)  
 OnOptionHighlight
 
 ### `SetCursorPosition(int position)`
+Sets the position of the cursor used for Add*Option.  
+The options are displayed in a grid with 2 columns and 64 rows, with a total of 128 cells. They are indexed 0 to 127, left-to-right, top-to-bottom. So the top-left cell is position 0, the top-right cell is position 1, the bottom-left cell is position 126, the bottom-right cell is position 127.  
+Default cursor position is 0 (top-left).
 (_Context_)  
 OnPageReset
 
 ### `SetCursorFillMode(int fillMode)`
+Sets the fill direction of the cursor used for Add*Option.  
+Valid modes are LEFT_TO_RIGHT and TOP_TO_BOTTOM.  
+For LEFT_TO_RIGHT, the fill order is n, n+1, n+2, ..., i.e. fill up the current row, then move to the next one.  
+For TOP_TO_BOTTOM, the fill order is n, n+2, n+4, ..., i.e. fill the next entry in the current column.
 (_Context_)  
 OnPageReset
 
 ### `int AddEmptyOption()`
+Adds an empty option, which can be used for padding instead of manually re-positioning the cursor.  
 (_Context_)  
 OnPageReset
 
 ### `int AddHeaderOption(string text, int flags = 0)`
+Adds a header option to group several options.  
 (_Context_)  
 OnPageReset
 
 ### `int AddTextOption(string text, string value, int flags = 0)`
+Adds a generic text option.  
+For valid flags, see SetOptionFlags.
 (_Context_)  
 OnPageReset
 
 ### `int AddToggleOption(string text, bool checked, int flags = 0)`
+Adds a check box option that can be toggled on and off. **checked** sets the initial state.
+For valid flags, see SetOptionFlags.
 (_Context_)  
 OnPageReset
 
