@@ -10,7 +10,8 @@ This guide is aimed at modders that want to learn how to add custom config menus
 # III. API Reference
 ## Properties
 ### `string ModName`
-The name of your mod as it appears in the list on the left side of the control panel.  
+The name of your mod as it appears in the list on the left side of the control panel.
+
 _(Usage)_  
 Set this in script properties panel in the Creation Kit, or in the script itself.
 
