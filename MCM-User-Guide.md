@@ -79,8 +79,6 @@ Set the slider parameters for the selected option with **SetSliderDialog***.
 ####  `OnOptionSliderAccept(int option, float value)`
 Called when a new slider value has been accepted.
 
-***
-
 _Usage:_  
 Modify the internal state of the selcted option, then use **Set\*OptionValue** and **SetOptionFlags** to apply the changes to the active page.
 
