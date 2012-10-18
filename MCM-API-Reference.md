@@ -111,10 +111,14 @@ Modify the internal state of the selected option, then use **Set*OptionValue** a
 
 ####  `OnOptionKeyMapChange(int option, int keyCode, string conflictControl = "", string conflictName = "")`
 Called when a key has been remapped.  
-If a the mapped key is already in use by another control, the **conflictControl** parameter contains the name of that control. Otherwise, **conflictControl** is "". If the conflicting control is used by another config menu, **conflictName** contains the **ModName** property of that mod. Otherwise, if it's a vanilla control, **conflictName** is "".
+If a the mapped key is already in use by another control, the **conflictControl** parameter contains the name of that control.  
+Otherwise, **conflictControl** is "".  
+If the conflicting control is used by another config menu, **conflictName** contains the **ModName** property of that mod.  
+Otherwise, if it's a vanilla control, **conflictName** is "".
 
 _Usage:_  
-Modify the internal state of the selected option, then use **Set*OptionValue** and **SetOptionFlags** to apply the changes to the active page. It's up to you to react to any conflicts by checking the **conflictControl** and **conflictName** arguments.
+Modify the internal state of the selected option, then use **Set*OptionValue** and **SetOptionFlags** to apply the changes to the active page.  
+It's up to you to react to any conflicts by checking **conflictControl** and **conflictName**.
 
 ***
 
