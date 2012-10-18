@@ -33,7 +33,7 @@ Called when the config menu registered successfully.
 Called when a new page is selected, including the initial empty page, in which case page is "".
 
 _Usage:_  
-Use **AddOption*** to add options to the current page. Each added option is assign an option ID (OID), which is unique for the current page.
+Use **AddOption*** to add options to the current page. Each added option is assign an option ID, which is unique for the current page.
 
 ***
 
@@ -192,7 +192,7 @@ _Context:_
 #### <a id="AddTextOption"></a> `int AddTextOption(string text, string value, int flags = 0)`
 Adds a generic text/value option.
 
-_Parameters:_
+_Parameters:_  
 text - The option text.  
 value - The option value.  
 flags (optional) - See [SetOptionFlags](#SetOptionFlags).
@@ -208,7 +208,7 @@ _Context:_
 #### <a id="AddToggleOption"></a> `int AddToggleOption(string text, bool checked, int flags = 0)`
 Adds a check box option that can be toggled on and off.
 
-_Parameters:_
+_Parameters:_  
 text - The option text.  
 checked - The initial state of the check box.  
 flags (optional) - See [SetOptionFlags](#SetOptionFlags).
@@ -225,7 +225,7 @@ _Context:_
 Adds an option that opens a slider dialog when selected.  
 If a non-empty format string is passed, it will be used to format the value instead of just displaying a raw number. A generic format string looks like "Prefix {N} Suffix". N has to replaced with a number and specifies the number of decimals for rounding. So for value 1.23456, "Every {2} hours" will result in "Every 1.23 hours"; "{0}" will result in "1".  
 
-_Parameters:_
+_Parameters:_  
 text - The option text.  
 value - The initial value of the slider.
 flags (optional) - See [SetOptionFlags](#SetOptionFlags).  
@@ -305,13 +305,13 @@ _Context:_
 
 #### <a id="SetSliderOptionValue"></a> `SetSliderOptionValue(int option, float value, string formatString = "", bool noUpdate = false)`
 _Context:_  
-**OnOptionSliderAccept**, [OnOptionDefault](#OnOptionDefault)
+[OnOptionSliderAccept](#OnOptionSliderAccept), [OnOptionDefault](#OnOptionDefault)
 
 ***
 
 #### <a id="SetMenuOptionValue"></a> `SetMenuOptionValue(int option, string value, bool noUpdate = false)`
 _Context:_  
-**OnOptionMenuAccept**, [OnOptionDefault](#OnOptionDefault)
+[OnOptionMenuAccept](#OnOptionMenuAccept), [OnOptionDefault](#OnOptionDefault)
 
 ***
 
@@ -323,13 +323,13 @@ _Context:_
 
 #### <a id="SetKeyMapOptionValue"></a> `SetKeyMapOptionValue(int option, int keyCode, bool noUpdate = false)`
 _Context:_  
-**OnOptionKeyMapChange**, [OnOptionDefault](#OnOptionDefault)
+[OnOptionKeyMapChange](#OnOptionKeyMapChange), [OnOptionDefault](#OnOptionDefault)
 
 ***
 
 #### <a id="SetOptionFlags"></a> `SetOptionFlags(int option, int flags, bool noUpdate = false)`
 _Context:_  
-[OnOptionSelect](#OnOptionSelect), **OnOptionSliderAccept**, **OnOptionMenuAccept**, [OnOptionColorAccept](#OnOptionColorAccept), **OnOptionKeyMapChange**, [OnOptionDefault](#OnOptionDefault)
+[OnOptionSelect](#OnOptionSelect), [OnOptionSliderAccept](#OnOptionSliderAccept), [OnOptionMenuAccept](#OnOptionMenuAccept), [OnOptionColorAccept](#OnOptionColorAccept), [OnOptionKeyMapChange](#OnOptionKeyMapChange), [OnOptionDefault](#OnOptionDefault)
 
 ***
 
