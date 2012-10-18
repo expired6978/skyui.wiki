@@ -25,7 +25,10 @@
 #### Functions
 
 ######
-* [GetMappedControl]
+* [GetVersion](#GetVersion)
+
+######
+* [GetMappedControl](#GetMappedControl)
 
 ######
 * [SetTitleText](#SetTitleText)
@@ -218,13 +221,26 @@ It's up to you to react to any conflicts by checking `conflictControl` and `conf
 
 ## Functions
 #### <a id="GetVersion"></a> `int GetVersion()`
-Returns the static version of this script. Not to be mistaken for a mod version.
+Returns the static version of this script. Not to be mistaken for the mod version.
 
-Override this function to return revision of your script if you want to use the built-in updating mechanism.  
-If a version update has been detected, [OnVersionUpdate](#OnVersionUpdate) is executed.
+Override this function to return the current revision of your script if you want to use the built-in updating mechanism.  
+If an update has been detected, [OnVersionUpdate](#OnVersionUpdate) is executed.
 
 ##### Return value:
 The static version of this script.
+
+***
+
+#### <a id="GetMappedControl"></a> `string GetMappedControl(int keyCode)`
+Returns the control mapped to the given keycode.
+
+Override this function to check the given keycode against any custom controls you're using in your config menu. This enables other mods to react to keymap conflicts.
+
+##### Parameters:
+* keyCode - The keycode you have to check for.
+
+##### Return value:
+The name of the mapped control, or "" if the keycode was unmapped.
 
 ***
 
