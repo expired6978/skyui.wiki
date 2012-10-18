@@ -164,8 +164,10 @@ _Context:_
 ***
 
 ####  `int AddEmptyOption()`
-Adds an empty option, which can be used for padding instead of manually re-positioning the cursor.  
-Returned value is the option ID.
+Adds an empty option, which can be used for padding instead of manually re-positioning the cursor.
+
+_Returns:_  
+The option ID.
 
 _Context:_  
 **OnPageReset**
@@ -173,9 +175,16 @@ _Context:_
 ***
 
 ####  `int AddHeaderOption(string text, int flags = 0)`
-Adds a header option to group several options together.  
-For valid flags, see **SetOptionFlags**.  
-Returned value is the option ID.
+Adds a header option to group several options together.
+
+_Parameters:_  
+* flags - see **SetOptionFlags**
+
+For valid flags, .
+
+
+_Returns:_  
+The option ID.
 
 _Context:_  
 **OnPageReset**
