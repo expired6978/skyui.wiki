@@ -79,5 +79,9 @@ The `ModName` property is the name by which your config menu is displayed in the
 
 Save the esp, add it to your mod list after SkyUI, launch `skse_loader.exe`, and open the Mod Config panel and you should see sometihng similar to this
 
+[[images/demomenu/DemoMenu_BasicMenu_s.png]]
+
+[(Larger)](images/demomenu/DemoMenu_BasicMenu.png)
+
 <!-- URLs -->
 [SKSE]: http://skse.silverlock.org/ (Skyrim Script Extender)
