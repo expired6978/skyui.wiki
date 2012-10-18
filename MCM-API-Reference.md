@@ -28,7 +28,7 @@
 * [GetVersion](#GetVersion)
 
 ######
-* [GetMappedControl](#GetMappedControl)
+* [GetCustomControl](#GetCustomControl)
 
 ######
 * [SetTitleText](#SetTitleText)
@@ -231,13 +231,13 @@ The static version of this script.
 
 ***
 
-#### <a id="GetMappedControl"></a> `string GetMappedControl(int keyCode)`
+#### <a id="GetCustomControl"></a> `string GetCustomControl(int keyCode)`
 Returns the control mapped to the given keycode.
 
 Override this function to check the given keycode against any custom controls you're using in your config menu. This enables other mods to react to keymap conflicts.
 
 ##### Parameters:
-* keyCode - The keycode you have to check for.
+* keyCode - The checked keycode.
 
 ##### Return value:
 The name of the mapped control, or "" if the keycode was unmapped.
