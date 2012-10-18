@@ -174,14 +174,12 @@ _Context:_
 
 ***
 
-####  `int AddHeaderOption(string text, int flags = 0)`
+####  `int AddHeaderOption(string text, int flags = 0)` {#AddHeaderOption}
 Adds a header option to group several options together.
 
 _Parameters:_  
-* flags - see **SetOptionFlags**
-
-For valid flags, .
-
+text
+flags - see  [my internal link][#AddHeaderOption]
 
 _Returns:_  
 The option ID.
