@@ -318,7 +318,6 @@ The option ID.
 
 #### <a id="AddSliderOption"></a> `int AddSliderOption(string text, float value, string formatString = "", int flags = 0)`
 Adds an option that opens a slider dialog when selected.  
-If a non-empty format string is passed, it will be used to format the value instead of just displaying a raw number. A generic format string looks like "Prefix {N} Suffix". N has to replaced with a number and specifies the number of decimals for rounding. So for value 1.23456, "Every {2} hours" will result in "Every 1.23 hours"; "{0}" will result in "1".  
 
 ##### Parameters:
 * text - The option text.  
