@@ -139,7 +139,12 @@ _Context:_
 
 ####  `SetCursorPosition(int position)`
 Sets the position of the cursor used for **Add*Option**.  
-The options are displayed in a grid with 2 columns and 64 rows, with a total of 128 cells. They are indexed 0 to 127, left-to-right, top-to-bottom. So the top-left cell is position 0, the top-right cell is position 1, the bottom-left cell is position 126, the bottom-right cell is position 127.  
+The options are displayed in a grid with 2 columns and 64 rows, with a total of 128 cells. They are indexed 0 to 127, left-to-right, top-to-bottom.  
+Examples:
+* top-left: 0
+* top-right: 1
+* bottom-left: 126
+* bottom-right: 127  
 Default cursor position is 0 (top-left).
 
 _Context:_  
@@ -159,7 +164,8 @@ _Context:_
 ***
 
 ####  `int AddEmptyOption()`
-Adds an empty option, which can be used for padding instead of manually re-positioning the cursor.
+Adds an empty option, which can be used for padding instead of manually re-positioning the cursor.  
+Returned value is the option ID.
 
 _Context:_  
 **OnPageReset**
@@ -168,7 +174,8 @@ _Context:_
 
 ####  `int AddHeaderOption(string text, int flags = 0)`
 Adds a header option to group several options together.  
-For valid flags, see **SetOptionFlags**.
+For valid flags, see **SetOptionFlags**.  
+Returned value is the option ID.
 
 _Context:_  
 **OnPageReset**
@@ -177,7 +184,8 @@ _Context:_
 
 ####  `int AddTextOption(string text, string value, int flags = 0)`
 Adds a generic text/value option.  
-For valid flags, see **SetOptionFlags**.
+For valid flags, see **SetOptionFlags**.  
+Returned value is the option ID.
 
 _Context:_  
 **OnPageReset**
@@ -186,7 +194,8 @@ _Context:_
 
 ####  `int AddToggleOption(string text, bool checked, int flags = 0)`
 Adds a check box option that can be toggled on and off. **checked** sets the initial state.  
-For valid flags, see **SetOptionFlags**.
+For valid flags, see **SetOptionFlags**.  
+Returned value is the option ID.
 
 _Context:_  
 **OnPageReset**
@@ -197,7 +206,8 @@ _Context:_
 Adds an option that opens a slider dialog when selected.  
 If a non-empty format string is passed, it will be used to format the value instead of just displaying a raw number. A generic format string looks like "Prefix {N} Suffix". N has to replaced with a number and specifies the number of decimals for rounding. So for value 1.23456, "Every {2} hours" will result in "Every 1.23 hours"; "{0}" will result in "1".  
 Additional slider parameters are set in **OnOptionSliderOpen** when the slider is opened.  
-For valid flags, see **SetOptionFlags**.
+For valid flags, see **SetOptionFlags**.  
+Returned value is the option ID.
 
 _Context:_  
 **OnPageReset**
@@ -207,7 +217,8 @@ _Context:_
 ####  `int AddMenuOption(string text, string value, int flags = 0)`
 Adds an option that opens a menu dialog when selected.  
 The menu parameters are set in **OnOptionMenuOpen** when the dialog is opened.  
-For valid flags, see **SetOptionFlags**.
+For valid flags, see **SetOptionFlags**.  
+Returned value is the option ID.
 
 _Context:_  
 **OnPageReset**
@@ -217,7 +228,8 @@ _Context:_
 ####  `int AddColorOption(string text, int color, int flags = 0)`
 Adds an option that opens a color swatch dialog when selected.  
 The color swatch parameters are set in **OnOptionColorOpen** when the dialog is opened.  
-For valid flags, see **SetOptionFlags**.
+For valid flags, see **SetOptionFlags**.  
+Returned value is the option ID.
 
 _Context:_  
 **OnPageReset**
@@ -225,18 +237,30 @@ _Context:_
 ***
 
 ####  `int AddKeyMapOption(string text, int keyCode, int flags = 0)`
+Adds a key mapping option.
+The passed keycode is shown as an image depicting the button. For a list of accepted keycodes, see http://www.creationkit.com/Input_Script#DXScanCodes.  
+For valid flags, see **SetOptionFlags**.  
+
 _Context:_  
 **OnPageReset**
 
 ***
 
 ####  `LoadCustomContent(string source, float x = 0.0, float y = 0.0)`
+Loads an external file.  
+The source file is looked up relative to Data/Interface/. Supported formats are .swf, for animated/interactive content, and .dds for images.  
+By default, the **x** and **y** parameters allow manual positioning relative to the top left corner of the option panel.  
+Once custom content has been loaded, it's shown in the option panel and the option list is hidden. To clear the custom content and show the option list again, use **UnloadCustomContent**.
+
 _Context:_  
 **OnPageReset**
 
 ***
 
 ####  `UnloadCustomContent()`
+Clears any custom content and re-enables the original option list.  
+Has to be called manually after **LoadCustomContent** was used.
+
 _Context:_  
 **OnPageReset**
 
