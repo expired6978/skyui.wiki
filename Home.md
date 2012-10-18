@@ -1,8 +1,8 @@
-Welcome to the SkyUI wiki.  
-Here you will find documentation on the frameworks we provide for other mods.
+Here you'll find detailed information on the frameworks SkyUI provides for other mods.
 
 ### Mod Configuration Menu Documentation
-Test
+[Quickstart](MCM-Quickstart)
+[API Reference](MCM-API-Reference)
 
-### Widget Framework Documentation
-Test
+### HUD Widget Framework Documentation
+TODO
