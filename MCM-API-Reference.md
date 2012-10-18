@@ -12,7 +12,8 @@ Set this in script properties panel in the Creation Kit, or in the script itself
 ####  `string[] Pages`
 The names of your sub-pages that appear after your mod has been selected.
 
-_Usage:_ Set these in the script properties in the Creation Kit, or in the script itself.
+_Usage:_  
+Set these in the script properties in the Creation Kit, or in the script itself.
 
 ***
 
