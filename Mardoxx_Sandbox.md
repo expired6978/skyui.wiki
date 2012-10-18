@@ -6,7 +6,6 @@ The following are needed.
 
 ## Notes
 It is usually best practice to prefix any objects, scripts, etc. with a unique identifier to avoid collisions with other mods.
-
 SkyUI, for example, uses `SKI_`, here we'll use `DEMO_`.
 
 ## Basic Menu
