@@ -25,11 +25,18 @@
 #### Functions
 
 ######
+* [GetVersion](#GetVersion)
+
+######
+* [GetCustomControl](#GetCustomControl)
+
+######
 * [SetTitleText](#SetTitleText)
 * [SetInfoText](#SetInfoText)
 
 ###### <a id="OnResetFunctions"></a>
-* [SetCursorPosition](#SetCursorPosition), [SetCursorFillMode](#SetCursorFillMode)
+* [SetCursorPosition](#SetCursorPosition)
+* [SetCursorFillMode](#SetCursorFillMode)
 * [AddEmptyOption](#AddEmptyOption), [AddHeaderOption](#AddHeaderOption), [AddTextOption](#AddTextOption), [AddToggleOption](#AddToggleOption), [AddSliderOption](#AddSliderOption), [AddMenuOption](#AddMenuOption),
 [AddColorOption](#AddColorOption), [AddKeyMapOption](#AddKeyMapOption)
 * [LoadCustomContent](#LoadCustomContent), [UnloadCustomContent](#UnloadCustomContent)
@@ -77,108 +84,180 @@ Called when the config menu registered successfully.
 
 ***
 
+#### <a id="OnVersionUpdate"></a> `OnVersionUpdate(int version)`
+Called when a version update of this script has been detected.
+
+##### Parameters:
+* version - The new version.
+
+***
+
 #### <a id="OnPageReset"></a> `OnPageReset(string page)`
-Called when a new page is selected, including the initial empty page, in which case page is "".
+Called when a new page is selected, including the initial empty page.
+
+##### Parameters:
+* page - The name of the the current page, or "" if no page is selected.
 
 ##### Usage:
-Use **AddOption*** to add options to the current page. Each added option is assign an option ID, which is unique for the current page.
+[Position the cursor and add options](#OnResetFunctions) to the current page. Each added option is assign an option ID, which is unique for the current page.
 
 ***
 
 #### <a id="OnOptionHighlight"></a> `OnOptionHighlight(int option)`
 Called when highlighting an option.
 
+##### Parameters:
+* option - The option ID.
+
 ##### Usage:
-Use **SetInfoText** to show information about the currently highlighted option.
+Use [SetInfoText](#SetInfoText) to show information about the currently highlighted option.
 
 ***
 
 #### <a id="OnOptionDefault"></a> `OnOptionDefault(int option)`
 Called when resetting an option to its default value.
 
+##### Parameters:
+* option - The option ID.
+
 ##### Usage:
-Reset any internal state of the selected option to its default value, then ue **Set\*OptionValue** and **SetOptionFlags** to apply the changes to the active page.
+Reset any internal state of the selected option to its default value, then use [the option setters](#SetterFunctions) to apply the changes to the active page.
 
 ***
 
 #### <a id="OnOptionSelect"></a> `OnOptionSelect(int option)`
 Called when a non-interactive option has been selected.
 
+##### Parameters:
+* option - The option ID.
+
 ##### Usage:
-Modify the internal state of the selected option then use **Set\*OptionValue** and **SetOptionFlags** to apply the changes to the active page.
+Modify the internal state of the selected option then use [the option setters](#SetterFunctions) to apply the changes to the active page.
 
 ***
 
 #### <a id="OnOptionSliderOpen"></a> `OnOptionSliderOpen(int option)`
 Called when a slider option has been selected.
 
+##### Parameters:
+* option - The option ID.
+
 ##### Usage:
-Set the slider parameters for the selected option with **SetSliderDialog***.
+[Set the slider parameters](#SliderFunctions) for the selected option.
 
 ***
 
 #### <a id="OnOptionSliderAccept"></a> `OnOptionSliderAccept(int option, float value)`
 Called when a new slider value has been accepted.
 
+##### Parameters:
+* option - The option ID.
+* value - The accepted value.
+
 ##### Usage:
-Modify the internal state of the selcted option, then use **Set\*OptionValue** and **SetOptionFlags** to apply the changes to the active page.
+Modify the internal state of the selcted option, then use [the option setters](#SetterFunctions) to apply the changes to the active page.
 
 ***
 
 #### <a id="OnOptionMenuOpen"></a> `OnOptionMenuOpen(int option)`
 Called when a menu option has been selected.
 
+##### Parameters:
+* option - The option ID.
+
 ##### Usage:
-Set the menu parameters for the selected option with _SetMenuDialog*_.
+[Set the menu parameters](#MenuFunctions) for the selected option.
 
 ***
 
 #### <a id="OnOptionMenuAccept"></a> `OnOptionMenuAccept(int option, int index)`
 Called when a menu entry has been accepted.
 
+##### Parameters:
+* option - The option ID.
+* index - The index of the accepted menu entry.
+
 ##### Usage:
-Modify the internal state of the selected option, then use **Set*OptionValue** and **SetOptionFlags** to apply the changes to the active page.
+Modify the internal state of the selected option, then use [the option setters](#SetterFunctions) to apply the changes to the active page.
 
 ***
 
 #### <a id="OnOptionColorOpen"></a> `OnOptionColorOpen(int option)`
 Called when a color option has been selected.
 
+##### Parameters:
+* option - The option ID.
+
 ##### Usage:
-Set the color swatch parameters for the selected option with **SetColorDialog***.
+[Set the color swatch parameter](#ColorFunctions) for the selected option.
 
 ***
 
 #### <a id="OnOptionColorAccept"></a> `OnOptionColorAccept(int option, int color)`
 Called when a new color has been accepted.
 
+##### Parameters:
+* option - The option ID.
+* color - The accepted color (0xRRGGBB).
+
 ##### Usage:
-Modify the internal state of the selected option, then use **Set*OptionValue** and **SetOptionFlags** to apply the changes to the active page.
+Modify the internal state of the selected option, then use [the option setters](#SetterFunctions) to apply the changes to the active page.
 
 ***
 
-#### <a id="OnOptionKeyMapChange"></a> `OnOptionKeyMapChange(int option, int keyCode, string conflictControl = "", string conflictName = "")`
+#### <a id="OnOptionKeyMapChange"></a> `OnOptionKeyMapChange(int option, int keyCode, string conflictControl, string conflictName)`
 Called when a key has been remapped.  
-If a the mapped key is already in use by another control, the **conflictControl** parameter contains the name of that control.  
-Otherwise, **conflictControl** is "".  
-If the conflicting control is used by another config menu, **conflictName** contains the **ModName** property of that mod.  
-Otherwise, if it's a vanilla control, **conflictName** is "".
+
+##### Parameters:
+* option - The option ID.
+* keyCode - The new keycode.
+* conflictControl - The conflicting control if the keycode was already in use; "" otherwise.
+* conflictName - ModName of the conflicting mod; "" if there was no conflict or if conflicting with a vanilla control.
 
 ##### Usage:
-Modify the internal state of the selected option, then use **Set*OptionValue** and **SetOptionFlags** to apply the changes to the active page.  
-It's up to you to react to any conflicts by checking **conflictControl** and **conflictName**.
+Modify the internal state of the selected option, then use [the option setters](#SetterFunctions) to apply the changes to the active page.  
+It's up to you to react to any conflicts by checking `conflictControl` and `conflictName`.
 
-***
 
 ## Functions
+#### <a id="GetVersion"></a> `int GetVersion()`
+Returns the static version of this script. Not to be mistaken for the mod version.
+
+Override this function to return the current revision of your script if you want to use the built-in updating mechanism.  
+If an update has been detected, [OnVersionUpdate](#OnVersionUpdate) is executed.
+
+##### Return value:
+The static version of this script.
+
+***
+
+#### <a id="GetCustomControl"></a> `string GetCustomControl(int keyCode)`
+Returns the control mapped to the given keycode.
+
+Override this function to check the given keycode against any custom controls you're using in your config menu. This enables other mods to react to keymap conflicts.
+
+##### Parameters:
+* keyCode - The checked keycode.
+
+##### Return value:
+The name of the mapped control, or "" if the keycode was unmapped.
+
+***
+
 #### <a id="SetTitleText"></a> `SetTitleText(string text)`
 Sets the title text of the control panel.  
-If the title is not set with this function, it defaults to the name of the current page, or the mod name if no pages are defined.  
+If the title is not set with this function, it defaults to the name of the current page, or the mod name if no pages are defined.
+
+##### Parameters:
+* text - The new title text.
 
 ***
 
 #### <a id="SetInfoText"></a> `SetInfoText(string text)`
-Sets the text for the info text field below the option panel. Use \n to start a new line.
+Sets the text for the info text field below the option panel.
+
+##### Parameters:
+* text - The new info text. Supports multi-line; use \n to start a new line.
 
 ##### Context:
 [OnOptionHighlight](#OnOptionHighlight)
@@ -186,14 +265,17 @@ Sets the text for the info text field below the option panel. Use \n to start a 
 ***
 
 #### <a id="SetCursorPosition"></a> `SetCursorPosition(int position)`
-Sets the position of the cursor used for **Add*Option**.  
+Sets the position of the cursor used for [the option setters](#SetterFunctions).  
 The options are displayed in a grid with 2 columns and 64 rows, with a total of 128 cells. They are indexed 0 to 127, left-to-right, top-to-bottom.  
-Examples:
-* top-left: 0
-* top-right: 1
-* bottom-left: 126
-* bottom-right: 127  
 Default cursor position is 0 (top-left).
+
+##### Parameters:
+* position - The new cursor position.
+
+##### Examples:
+* top-right: `SetCursorPosition(1)`
+* bottom-left: `SetCursorPosition(126)`
+* bottom-right: `SetCursorPosition(127)`
 
 ##### Context:
 [OnPageReset](#OnPageReset)
@@ -201,10 +283,13 @@ Default cursor position is 0 (top-left).
 ***
 
 #### <a id="SetCursorFillMode"></a> `SetCursorFillMode(int fillMode)`
-Sets the fill direction of the cursor used for **Add\*Option**.  
-Valid modes are **LEFT\_TO\_RIGHT** and **TOP\_TO\_BOTTOM**.  
-For **LEFT\_TO\_RIGHT**, the fill order is n, n+1, n+2, ..., i.e. fill up the current row, then move to the next one.  
-For **TOP\_TO\_BOTTOM**, the fill order is n, n+2, n+4, ..., i.e. fill the next entry in the current column.
+Sets the fill direction of the cursor used for [the option setters](#SetterFunctions).  
+Accepted values are `LEFT_TO_RIGHT` and `TOP_TO_BOTTOM`.  
+For `LEFT_TO_RIGHT`, the fill order is n, n+1, n+2, ..., i.e. fill up the current row, then move to the next one.  
+For `TOP_TO_BOTTOM`, the fill order is n, n+2, n+4, ..., i.e. fill the next entry in the current column.
+
+##### Parameters:
+* fillMode - The new fill mode. 
 
 ##### Context:
 [OnPageReset](#OnPageReset)
@@ -214,7 +299,7 @@ For **TOP\_TO\_BOTTOM**, the fill order is n, n+2, n+4, ..., i.e. fill the next 
 #### <a id="AddEmptyOption"></a> `int AddEmptyOption()`
 Adds an empty option, which can be used for padding instead of manually re-positioning the cursor.
 
-##### Returns:
+##### Return value:
 The option ID.
 
 ##### Context:
@@ -225,11 +310,11 @@ The option ID.
 #### <a id="AddHeaderOption"></a> `int AddHeaderOption(string text, int flags = 0)`
 Adds a header option to group several options together.
 
-_Parameters:_
+##### Parameters:
 * text - The header text.  
 * flags (optional) - See [SetOptionFlags](#SetOptionFlags).
 
-##### Returns:
+##### Return value:
 The option ID.
 
 ##### Context:
@@ -261,7 +346,7 @@ Adds a check box option that can be toggled on and off.
 * checked - The initial state of the check box.  
 * flags (optional) - See [SetOptionFlags](#SetOptionFlags).
 
-##### Returns:
+##### Return value:
 The option ID.
 
 ##### Context:
@@ -271,16 +356,21 @@ The option ID.
 
 #### <a id="AddSliderOption"></a> `int AddSliderOption(string text, float value, string formatString = "", int flags = 0)`
 Adds an option that opens a slider dialog when selected.  
-If a non-empty format string is passed, it will be used to format the value instead of just displaying a raw number. A generic format string looks like "Prefix {N} Suffix". N has to replaced with a number and specifies the number of decimals for rounding. So for value 1.23456, "Every {2} hours" will result in "Every 1.23 hours"; "{0}" will result in "1".  
 
 ##### Parameters:
-text - The option text.  
-value - The initial value of the slider.
-flags (optional) - See [SetOptionFlags](#SetOptionFlags).  
+* text - The option text.  
+* value - The initial value of the slider.
+* formatString (optional) - If a non-empty format string is passed, it will be used to format the value instead of just displaying a raw number. `{N}` in the format string is substited for the value rounded to N decimal places.
+* flags (optional) - See [SetOptionFlags](#SetOptionFlags).
+
 Additional slider parameters are set in [OnOptionSliderOpen](#OnOptionSliderOpen) when the slider is opened.
 
-##### Returns:
+##### Return value:
 The option ID.
+
+##### Examples:
+* `AddSliderOption("Frequency", 1.234, "Every {2} hours")` => "Every 1.23 hours"
+* `AddSliderOption("Rounded", 1.234, "{0}")` => "1"
 
 ##### Context:
 [OnPageReset](#OnPageReset)
@@ -289,9 +379,16 @@ The option ID.
 
 #### <a id="AddMenuOption"></a> `int AddMenuOption(string text, string value, int flags = 0)`
 Adds an option that opens a menu dialog when selected.  
-The menu parameters are set in [OnOptionMenuOpen](#OnOptionMenuOpen) when the dialog is opened.  
-For valid flags, see **SetOptionFlags**.  
-Returned value is the option ID.
+
+##### Parameters:
+* text - The option text.  
+* value - The initial displayed option value.
+* flags (optional) - See [SetOptionFlags](#SetOptionFlags).
+
+The menu parameters are set in [OnOptionMenuOpen](#OnOptionMenuOpen) when the dialog is opened.
+
+##### Return value:
+The option ID.
 
 ##### Context:
 [OnPageReset](#OnPageReset)
@@ -300,9 +397,16 @@ Returned value is the option ID.
 
 #### <a id="AddColorOption"></a> `int AddColorOption(string text, int color, int flags = 0)`
 Adds an option that opens a color swatch dialog when selected.  
-The color swatch parameters are set in [OnOptionColorOpen](#OnOptionColorOpen) when the dialog is opened.  
-For valid flags, see **SetOptionFlags**.  
-Returned value is the option ID.
+
+##### Parameters:
+* text - The option text.  
+* color - The initial color value (0xRRGGBB).
+* flags (optional) - See [SetOptionFlags](#SetOptionFlags).
+
+The color swatch parameters are set in [OnOptionColorOpen](#OnOptionColorOpen) when the dialog is opened.
+
+##### Return value:
+The option ID.
 
 ##### Context:
 [OnPageReset](#OnPageReset)
@@ -311,8 +415,14 @@ Returned value is the option ID.
 
 #### <a id="AddKeyMapOption"></a> `int AddKeyMapOption(string text, int keyCode, int flags = 0)`
 Adds a key mapping option.
-The passed keycode is shown as an image depicting the button. For a list of accepted keycodes, see http://www.creationkit.com/Input_Script#DXScanCodes.  
-For valid flags, see **SetOptionFlags**.  
+
+##### Parameters:
+* text - The option text.  
+* keyCode - The initial [SKSE keycode](http://www.creationkit.com/Input_Script#DXScanCodes). Will be shown as an image depicting the button.
+* flags (optional) - See [SetOptionFlags](#SetOptionFlags).
+
+##### Return value:
+The option ID. 
 
 ##### Context:
 [OnPageReset](#OnPageReset)
@@ -321,9 +431,13 @@ For valid flags, see **SetOptionFlags**.
 
 #### <a id="LoadCustomContent"></a> `LoadCustomContent(string source, float x = 0.0, float y = 0.0)`
 Loads an external file.  
-The source file is looked up relative to Data/Interface/. Supported formats are .swf, for animated/interactive content, and .dds for images.  
-By default, the **x** and **y** parameters allow manual positioning relative to the top left corner of the option panel.  
-Once custom content has been loaded, it's shown in the option panel and the option list is hidden. To clear the custom content and show the option list again, use **UnloadCustomContent**.
+Once custom content has been loaded, it's shown in the option panel and the option list is hidden.  
+To clear the custom content and show the option list again, use [UnloadCustomContent](#UnloadCustomContent).
+
+##### Parameters:
+* source - The path to the loaded file relative to Data/Interface/. Supported formats are .swf, for animated/interactive content, and .dds for images.
+* x (optional) - The horizontal offset relative to the top-left corner of the option panel.
+* y (optional) - The vertical offset relative to the top-left corner of the option panel.
 
 ##### Context:
 [OnPageReset](#OnPageReset)
@@ -332,7 +446,7 @@ Once custom content has been loaded, it's shown in the option panel and the opti
 
 #### <a id="UnloadCustomContent"></a> `UnloadCustomContent()`
 Clears any custom content and re-enables the original option list.  
-Has to be called manually after **LoadCustomContent** was used.
+Has to be called manually after [LoadCustomContent](#LoadCustomContent) was used.
 
 ##### Context:
 [OnPageReset](#OnPageReset)
@@ -340,95 +454,184 @@ Has to be called manually after **LoadCustomContent** was used.
 ***
 
 #### <a id="SetTextOptionValue"></a> `SetTextOptionValue(int option, string value, bool noUpdate = false)`
+
+##### Parameters:
+* option - The option ID.
+* value - The new option value.
+* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+
 ##### Context:
 [OnOptionSelect](#OnOptionSelect), [OnOptionDefault](#OnOptionDefault)
 
 ***
 
 #### <a id="SetToggleOptionValue"></a> `SetToggleOptionValue(int option, bool checked, bool noUpdate = false)`
+
+##### Parameters:
+* option - The option ID.
+* checked - The new check box state.
+* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+
 ##### Context:
 [OnOptionSelect](#OnOptionSelect), [OnOptionDefault](#OnOptionDefault)
 
 ***
 
 #### <a id="SetSliderOptionValue"></a> `SetSliderOptionValue(int option, float value, string formatString = "", bool noUpdate = false)`
+
+##### Parameters:
+* option - The option ID.
+* value - The new option value.
+* formatString (optional) - The new format string.
+* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+
 ##### Context:
 [OnOptionSliderAccept](#OnOptionSliderAccept), [OnOptionDefault](#OnOptionDefault)
 
 ***
 
 #### <a id="SetMenuOptionValue"></a> `SetMenuOptionValue(int option, string value, bool noUpdate = false)`
+
+##### Parameters:
+* option - The option ID.
+* value - The new option value.
+* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+
 ##### Context:
 [OnOptionMenuAccept](#OnOptionMenuAccept), [OnOptionDefault](#OnOptionDefault)
 
 ***
 
 #### <a id="SetColorOptionValue"></a> `SetColorOptionValue(int option, int color, bool noUpdate = false)`
+
+##### Parameters:
+* option - The option ID.
+* color - The new color (0xRRGGBB).
+* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+
 ##### Context:
 [OnOptionColorAccept](#OnOptionColorAccept), [OnOptionDefault](#OnOptionDefault)
 
 ***
 
 #### <a id="SetKeyMapOptionValue"></a> `SetKeyMapOptionValue(int option, int keyCode, bool noUpdate = false)`
+
+##### Parameters:
+* option - The option ID.
+* keyCode - The new keycode.
+* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+
 ##### Context:
 [OnOptionKeyMapChange](#OnOptionKeyMapChange), [OnOptionDefault](#OnOptionDefault)
 
 ***
 
 #### <a id="SetOptionFlags"></a> `SetOptionFlags(int option, int flags, bool noUpdate = false)`
+Sets the option flags.
+
+Accepted flags are
+* `OPTION_FLAG_NONE`, to clear the flags;
+* `OPTION_FLAG_DISABLED`, to grey out and disable the option.
+
+##### Parameters:
+* option - The option ID.
+* flags - The new option flags.
+* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+
+##### Examples:
+* `SetOptionFlags(x, OPTION_FLAG_DISABLED)` to disable an option.
+* `SetOptionFlags(x, OPTION_FLAG_NONE)` to re-enable it.
+
 ##### Context:
 [OnOptionSelect](#OnOptionSelect), [OnOptionSliderAccept](#OnOptionSliderAccept), [OnOptionMenuAccept](#OnOptionMenuAccept), [OnOptionColorAccept](#OnOptionColorAccept), [OnOptionKeyMapChange](#OnOptionKeyMapChange), [OnOptionDefault](#OnOptionDefault)
 
 ***
 
 #### <a id="SetSliderDialogStartValue"></a> `SetSliderDialogStartValue(float value)`
+
+##### Parameters:
+* value - The starting value of the slider, which should be set to the current value.
+
 ##### Context:
 [OnOptionSliderOpen](#OnOptionColorAccept)
 
 ***
 
 #### <a id="SetSliderDialogDefaultValue"></a> `SetSliderDialogDefaultValue(float value)`
+
+##### Parameters:
+* value - The default value of the slider.
+
 ##### Context:
 [OnOptionSliderOpen](#OnOptionColorAccept)
 
 ***
 
 #### <a id="SetSliderDialogRange"></a> `SetSliderDialogRange(float minValue, float maxValue)`
+
+##### Parameters:
+* minValue - The smallest valid slider value.
+* maxValue - The largest valid slider value.
+
 ##### Context:
 [OnOptionSliderOpen](#OnOptionColorAccept)
 
 ***
 
 #### <a id="SetSliderDialogInterval"></a> `SetSliderDialogInterval(float value)`
+
+##### Parameters:
+* value - The stepping interval for changing slider values.
+
 ##### Context:
 [OnOptionSliderOpen](#OnOptionColorAccept)
 
 ***
 
 #### <a id="SetMenuDialogStartIndex"></a> `SetMenuDialogStartIndex(int value)`
+
+##### Parameters:
+* value - The index of the initially selected menu entry.
+
 ##### Context:
 [OnOptionMenuOpen](#OnOptionMenuOpen)
 
 ***
 
 #### <a id="SetMenuDialogDefaultIndex"></a> `SetMenuDialogDefaultIndex(int value)`
+
+##### Parameters:
+* value - The index of the default menu entry.
+
 ##### Context:
 [OnOptionMenuOpen](#OnOptionMenuOpen)
 
 ***
 
 #### <a id="SetMenuDialogOptions"></a> `SetMenuDialogOptions(string[] options)`
+
+##### Parameters:
+* options - The list entries for the menu dialog.
+
 ##### Context:
 [OnOptionMenuOpen](#OnOptionMenuOpen)
 
 ***
 
 #### <a id="SetColorDialogStartColor"></a> `SetColorDialogStartColor(int color)`
+
+##### Parameters:
+* color - The intially selected color (0xRRGGBB).
+
 ##### Context:
 [OnOptionColorOpen](#OnOptionColorOpen)
 
 ***
 
 #### <a id="SetColorDialogDefaultColor"></a> `SetColorDialogDefaultColor(int color)`
+
+##### Parameters:
+* value - The default color (0xRRGGBB).
+
 ##### Context:
 [OnOptionColorOpen](#OnOptionColorOpen)
