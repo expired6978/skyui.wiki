@@ -5,4 +5,4 @@ The Mod Configuration Menu (MCM) originally was a general-purpose control panel 
 
 This guide is aimed at modders that want to learn how to add custom config menus to the control panel included with SkyUI since version 3.0.
 
-# II. Quick Tour
+# II. Quickstart
