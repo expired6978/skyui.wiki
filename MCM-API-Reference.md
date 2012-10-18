@@ -25,6 +25,9 @@
 #### Functions
 
 ######
+* [GetMappedControl]
+
+######
 * [SetTitleText](#SetTitleText)
 * [SetInfoText](#SetInfoText)
 
@@ -75,6 +78,14 @@ Use this to get the active page name in events that aren't passed the page name 
 ## Events
 #### <a id="OnConfigRegister"></a> `OnConfigRegister()`
 Called when the config menu registered successfully.
+
+***
+
+#### <a id="OnVersionUpdate"></a> `OnVersionUpdate(int version)`
+Called when a version update of this script has been detected.
+
+##### Parameters:
+* version - The new version.
 
 ***
 
@@ -206,6 +217,17 @@ It's up to you to react to any conflicts by checking `conflictControl` and `conf
 
 
 ## Functions
+#### <a id="GetVersion"></a> `int GetVersion()`
+Returns the static version of this script. Not to be mistaken for a mod version.
+
+Override this function to return revision of your script if you want to use the built-in updating mechanism.  
+If a version update has been detected, [OnVersionUpdate](#OnVersionUpdate) is executed.
+
+##### Return value:
+The static version of this script.
+
+***
+
 #### <a id="SetTitleText"></a> `SetTitleText(string text)`
 Sets the title text of the control panel.  
 If the title is not set with this function, it defaults to the name of the current page, or the mod name if no pages are defined.
