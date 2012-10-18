@@ -26,9 +26,7 @@ scriptname DEMO_ConfigMenu extends SKI_ConfigBase
 Next we define the toggle option's ID.
 
 ```
-scriptname DEMO_ConfigMenu extends SKI_ConfigBase
-
-int	_boolOID_B
+int	_toggleOptionOID_B
 ```
 
 It is advised that you postfix the option ID's as outlined in ..... for easy identification and uniqueness.
@@ -36,16 +34,50 @@ It is advised that you postfix the option ID's as outlined in ..... for easy ide
 The initial state of the option is now defined 
 
 ```
-scriptname DEMO_ConfigMenu extends SKI_ConfigBase
-
-int		_toggleOptionOID_B
-
 bool	_toggleValue		= false
 ```
 
+Next we implement the `OnPageReset` `event` which will render the options for each page of the mod's config menu.
 
+In it we add the toggle option by setting our option ID equal to the corresponding function.
 
+```
+event OnPageReset(string a_page)
+	_toggleOptionOID_B = AddToggleOption("Toggle Me", _toggleValue)
+endEvent
+```
 
+The next `event` we can handle is `OnOptionDefault` which is called when you press the reset default button
+
+```
+event OnOptionDefault(int a_option)
+	if (a_option == _toggleOptionOID_B)
+		_toggleValue = false
+		SetToggleOptionValue(a_option, _toggleValue)
+	endIf
+endEvent
+```
+
+We now need to handle what happens when we select the option.
+
+In this case, we want to toggle our boolean value.
+
+```
+event OnOptionSelect(int a_option)
+	if (a_option == _toggleOptionOID_B)
+		_toggleValue = !_toggleValue
+		SetToggleOptionValue(a_option, _toggleValue)
+	endIf
+endEvent
+```
+
+We now need to save this script, as DEMO_ConfigMenu.psc, compile it, and attach it to a quest.
+
+There are two properties you can set for the config menu script, we will only worry about `ModName` for now.
+
+The `ModName` property is the name by which your config menu is displayed in the control panel.
+
+Save the esp, add it to your mod list after SkyUI, launch `skse_loader.exe`, and open the Mod Config panel and you should see sometihng similar to this
 
 <!-- URLs -->
 [SKSE]: http://skse.silverlock.org/ (Skyrim Script Extender)
