@@ -15,16 +15,11 @@
 * [OnOptionHighlight](#OnOptionHighlight)
 * [OnOptionDefault](#OnOptionDefault)
 
-######
-* [OnOptionSliderOpen](#OnOptionSliderOpen)
-* [OnOptionMenuOpen](#OnOptionMenuOpen)
-* [OnOptionColorOpen](#OnOptionColorOpen)
-
-######
+###### <a id="OptionSelectEvents"></a>
 * [OnOptionSelect](#OnOptionSelect)
-* [OnOptionSliderAccept](#OnOptionSliderAccept)
-* [OnOptionMenuAccept](#OnOptionMenuAccept)
-* [OnOptionColorAccept](#OnOptionColorAccept)
+* [OnOptionSliderOpen](#OnOptionSliderOpen), [OnOptionSliderAccept](#OnOptionSliderAccept)
+* [OnOptionMenuOpen](#OnOptionMenuOpen), [OnOptionMenuAccept](#OnOptionMenuAccept)
+* [OnOptionColorOpen](#OnOptionColorOpen), [OnOptionColorAccept](#OnOptionColorAccept)
 * [OnOptionKeyMapChange](#OnOptionKeyMapChange)
 
 #### Functions
@@ -33,45 +28,25 @@
 * [SetTitleText](#SetTitleText)
 * [SetInfoText](#SetInfoText)
 
-######
-* [SetCursorPosition](#SetCursorPosition)
-* [SetCursorFillMode](#SetCursorFillMode)
-* [AddEmptyOption](#AddEmptyOption)
-* [AddHeaderOption](#AddHeaderOption)
-* [AddTextOption](#AddTextOption)
-* [AddToggleOption](#AddToggleOption)
-* [AddSliderOption](#AddSliderOption)
-* [AddMenuOption](#AddMenuOption)
-* [AddColorOption](#AddColorOption)
-* [AddKeyMapOption](#AddKeyMapOption)
+###### <a id="OnResetFunctions"></a>
+* [SetCursorPosition](#SetCursorPosition), [SetCursorFillMode](#SetCursorFillMode)
+* [AddEmptyOption](#AddEmptyOption), [AddHeaderOption](#AddHeaderOption), [AddTextOption](#AddTextOption), [AddToggleOption](#AddToggleOption), [AddSliderOption](#AddSliderOption), [AddMenuOption](#AddMenuOption),
+[AddColorOption](#AddColorOption), [AddKeyMapOption](#AddKeyMapOption)
+* [LoadCustomContent](#LoadCustomContent), [UnloadCustomContent](#UnloadCustomContent)
 
-######
-* [LoadCustomContent](#LoadCustomContent)
-* [UnloadCustomContent](#UnloadCustomContent)
-
-######
+###### <a id="SetterFunctions"></a>
 * [SetOptionFlags](#SetOptionFlags)
-* [SetTextOptionValue](#SetTextOptionValue)
-* [SetToggleOptionValue](#SetToggleOptionValue)
-* [SetSliderOptionValue](#SetSliderOptionValue)
-* [SetMenuOptionValue](#SetMenuOptionValue)
-* [SetColorOptionValue](#SetColorOptionValue)
-* [SetKeyMapOptionValue](#SetKeyMapOptionValue)
+* [SetTextOptionValue](#SetTextOptionValue), [SetToggleOptionValue](#SetToggleOptionValue), [SetSliderOptionValue](#SetSliderOptionValue),
+[SetMenuOptionValue](#SetMenuOptionValue), [SetColorOptionValue](#SetColorOptionValue), [SetKeyMapOptionValue](#SetKeyMapOptionValue)
 
-######
-* [SetSliderDialogStartValue](#SetSliderDialogStartValue)
-* [SetSliderDialogDefaultValue](#SetSliderDialogDefaultValue)
-* [SetSliderDialogRange](#SetSliderDialogRange)
-* [SetSliderDialogInterval](#SetSliderDialogInterval)
+###### <a id="SliderFunctions"></a>
+* [SetSliderDialogStartValue](#SetSliderDialogStartValue), [SetSliderDialogDefaultValue](#SetSliderDialogDefaultValue), [SetSliderDialogRange](#SetSliderDialogRange), [SetSliderDialogInterval](#SetSliderDialogInterval)
 
-######
-* [SetMenuDialogStartIndex](#SetMenuDialogStartIndex)
-* [SetMenuDialogDefaultIndex](#SetMenuDialogDefaultIndex)
-* [SetMenuDialogOptions](#SetMenuDialogOptions)
+###### <a id="MenuFunctions"></a>
+* [SetMenuDialogStartIndex](#SetMenuDialogStartIndex), [SetMenuDialogDefaultIndex](#SetMenuDialogDefaultIndex), [SetMenuDialogOptions](#SetMenuDialogOptions)
 
-######
-* [SetColorDialogStartColor](#SetColorDialogStartColor)
-* [SetColorDialogDefaultColor](#SetColorDialogDefaultColor)
+###### <a id="ColorFunctions"></a>
+* [SetColorDialogStartColor](#SetColorDialogStartColor), [SetColorDialogDefaultColor](#SetColorDialogDefaultColor)
 
 ## Properties
 #### <a id="ModName"></a> `string ModName`
