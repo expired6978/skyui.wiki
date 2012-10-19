@@ -90,8 +90,34 @@ Time to take a look at the functions to add options. We already used `AddToggleO
 * color - A text/color pair, pops up a color swatch dailog when selected.
 * keymap - A text/keycode pair.
 
-For each option type, there's a `Add*Option` function.
+For each option type, there's a `Add*Option` function.  
+In this guide, we will only use _empty_, _header_ and _toggle_.
 
-In our example, we will only use _empty_, _header_ and _toggle_:
+So let's implement `OnPageReset`:
+```
+; Toggle states
+bool aVal = false;
+bool bVal = false;
+bool cVal = false;
+bool dVal = false
 
+event OnPageReset(string page)
+	SetCursorFillMode(TOP_TO_BOTTOM)
+	SetCursorPosition(0) ; Can be removed because it starts at 0 anyway
+
+	AddHeaderOption("Group 1")
+	AddToggleOption("A", aVal )
+
+	AddEmptyOption()
+
+	AddHeaderOption("Group 2")
+	AddToggleOption("B", bVal)
+	AddToggleOption("C", cVal)
+
+	SetCursorPosition(1) ; Move cursor to top right position
+
+	AddHeaderOption("Group 3")
+	AddToggleOption("D", dVal)
+endEvent
+```
 
