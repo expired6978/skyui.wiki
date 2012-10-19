@@ -180,12 +180,12 @@ int durationOID_S ; _S for slider
 
 ; State
 float frequency = 2
-float duration = 30
+float duration = 1.5
 
 
 event OnPageReset(string page)
 	frequencyOID_S = AddSliderOption("How often?", frequency, "Every {0} days")
-	durationOID_S = AddSliderOption("How long?", duration, "For {0} minutes")
+	durationOID_S = AddSliderOption("How long?", duration, "For {1} hours")
 endEvent
 
 
@@ -193,14 +193,14 @@ event OnOptionSliderOpen(int option)
 	if (option == frequencyOID_S)
 		SetSliderDialogStartValue(frequency)
 		SetSliderDialogDefaultValue(2.0)
-		SetSliderDialogRange(1.0,  14.0)
+		SetSliderDialogRange(1.0, 14.0)
 		SetSliderDialogInterval(1.0)
 
 	elseIf (option == durationOID_S)
 		SetSliderDialogStartValue(duration)
-		SetSliderDialogDefaultValue(30)
-		SetSliderDialogRange(0, 120)
-		SetSliderDialogInterval(5.0)
+		SetSliderDialogDefaultValue(1.5)
+		SetSliderDialogRange(1.0, 24.0)
+		SetSliderDialogInterval(0.0)
 
 	endIf
 endEvent
