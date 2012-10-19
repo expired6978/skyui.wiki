@@ -52,32 +52,43 @@ adds a check box on the right half of the second row.
 
 Adding an option automatically forwards the cursor to the next entry. Which entry that is depends on the fill mode. There are two supported fill modes: `LEFT_TO_RIGHT`and `TOP_TO_BOTTOM`. You set them with `SetCursorFillMode`.
 
+<table width="100%">
+<tr valign="top">
+<td>
 ```
+Input:
 SetCursorFillMode(LEFT_TO_RIGHT)
 AddToggleOption("A", true)
 AddToggleOption("B", true)
 AddToggleOption("C", true)
 AddToggleOption("D", true)
 ```
-results in
+Result:
 ```
 A | B
 C | D
 ```
+</td>
+<td>
+Input:
 ```
+
 SetCursorFillMode(TOP_TO_BOTTOM)
 AddToggleOption("A", true)
 AddToggleOption("B", true)
 AddToggleOption("C", true)
 AddToggleOption("D", true)
 ```
-results in
+Result:
 ```
 A |
 B |
 C |
 D |
 ```
+</td>
+</tr>
+</table>
 You are free to change cursor position and fill mode at any time when adding options.
 
 Time to take a look at the functions to add options. We already used `AddToggleOption` in our last example, but there are more option types. Here's a complete list:
