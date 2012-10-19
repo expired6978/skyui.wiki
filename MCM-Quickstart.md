@@ -106,7 +106,7 @@ event OnPageReset(string page)
 	SetCursorPosition(0) ; Can be removed because it starts at 0 anyway
 
 	AddHeaderOption("Group 1")
-	AddToggleOption("A", aVal )
+	AddToggleOption("A", aVal)
 
 	AddEmptyOption()
 
@@ -123,4 +123,51 @@ endEvent
 Now, when opening our config menu, it shows a bunch of fancy check boxes. But when selecting them, nothing happens (which is normal at this point). Let's address this next.
 
 ## Reacting to User Interaction
+
+When an option is selected, an event is generated; which one depends on the option type. For _toggle_ and _text_ the selection event is the generic
+```
+event OnOptionSelect(int option)
+	{Called when a non-interactive option has been selected}
+endEvent
+```
+But how do we know, which option has been selected? The `option` parameter contains the actual option index. It would be very inconvenient if we had to keep track of where each option is positioned manually. That's why all `Add*Option` functions return the position they added the option at. This so-called option ID (OID) can be saved and tested for in `OnOptionSelect`:
+```
+; OIDs
+int aOID
+int bOID
+
+; Toggle states
+bool aVal = false;
+bool bVal = false;
+
+event OnPageReset(string page)
+	AddHeaderOption("Group 1")
+	aOID = AddToggleOption("A", aVal)
+	bOID = AddToggleOption("B", bVal)
+endEvent
+
+event OnOptionSelect(int option)
+	if (option == aOID)
+		; ... handle A select
+	elseIf (option == bOID)
+		; ... handle B select
+	endIf
+endEvent
+```
+To handle the select, first the internal state should be updated, i.e. `aVal = !aVal`.  
+You also have to update the changed option entry. Why doesn't the menu do that automatically? It would've been possible, but in case you fail to update the internal state (maybe for good reason), display and state would be out of sync. Instead, you are the one responsible for updating any options you changed.
+
+Since doing a full page reset just for a single option would be wasteful, there are functions for each option type that allow you change its value later:
+```
+event OnOptionSelect(int option)
+	if (option == aOID)
+		aVal = !aVal
+		SetToggleOptionValue(aOID, aVal)
+	elseIf (option == bOID)
+		bVal = !bVal
+		SetToggleOptionValue(bOID, bVal)
+	endIf
+endEvent
+```
+
 /ragequit
