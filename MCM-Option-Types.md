@@ -19,11 +19,9 @@ Adding options works pretty much the same for all types in `OnPageReset`, same g
 ## Empty Option
 Empty options are used to add empty space between other options. They cannot be interacted with, hence you don't have to save their OID.
 
-#### Related functions:
+#### Functions:
 ```
 int function AddEmptyOption()
-	{Adds an empty option, which can be used for padding instead of manually re-positioning the cursor}
-endFunction
 ```
 
 #### Example:
