@@ -120,4 +120,7 @@ event OnPageReset(string page)
 	AddToggleOption("D", dVal)
 endEvent
 ```
+Now, when opening our config menu, it shows a bunch of fancy check boxes. But when selecting them, nothing happens (which is normal at this point). Let's address this next.
 
+## Reacting to User Interaction
+/ragequit
