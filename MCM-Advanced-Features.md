@@ -1,1 +1,1 @@
-People interested in advanced features shouldn't need guides.
+People interested in advanced features shouldn't need guides. Just look at the API and put 2 and 2 together!
