@@ -122,7 +122,7 @@ endEvent
 ```
 Now, when opening our config menu, it shows a bunch of fancy check boxes. But when selecting them, nothing happens (which is normal at this point). Let's address this next.
 
-## Reacting to User Interaction
+## Handling Option Selection
 
 When an option is selected, an event is generated; which one depends on the option type. For _toggle_ and _text_ the selection event is the generic
 ```
@@ -169,5 +169,7 @@ event OnOptionSelect(int option)
 	endIf
 endEvent
 ```
+
+## Handling Default
 
 /ragequit
