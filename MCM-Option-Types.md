@@ -51,6 +51,8 @@ endEvent
 ```
 
 ## Text Option
+A text option displays a generic text/value pair. What you do with it, is up to you. Examples could be a text-based "On/Off" toggle or an uni-directional option stepper. You could also set up a text option for an "Uninstall" button.
+
 #### Functions:
 ```
 ; Add
@@ -96,6 +98,8 @@ endEvent
 ```
 
 ## Toggle Option
+A toggle option displays a text label and a check box. There's not much more to say about this one.
+
 #### Functions:
 ```
 ; Add
@@ -141,6 +145,12 @@ endEvent
 ```
 
 ## Slider Option
+Unlike the previous option types, slider options are dialog-based. This means selecting the option won't immediately result in a selection event, but instead a dialog is opened and a `OnOptionSliderOpen` event is generated.
+
+In `OnOptionSliderOpen` you have to set up the parameters for the dialog.
+
+Once the user has accepted a new value, `OnOptionSliderAccept` is executed. The dialog may also be canceled, in which case no further event is generated.
+
 #### Functions:
 ```
 ; Add
@@ -220,6 +230,12 @@ endEvent
 ```
 
 ## Menu Option
+A menu option is a dialog-based type as well. Selecting it will show a sub-menu with up to 128 entries. The entries are passed as a string array in `OnOptionMenuOpen`.
+
+After the sub-menu dialog is closed, the selected menu index is passed to `OnOptionMenuAccept`.
+
+When adding a `OnInit` to your script, don't forget to call `parent.OnInit()` first, so the initialization routine of `SKI_ConfigBase` is still executed.
+
 #### Functions:
 ```
 ; Add
@@ -263,13 +279,14 @@ int difficultyIndex = 1
 
 
 event OnInit()
-	super.OnInit()
+	parent.OnInit()
 
 	difficultyList = new string[3]
 	difficultyList[0] = "Easy"
 	difficultyList[1] = "Normal"
 	difficultyList[2] = "Hard"
 endEvent
+
 
 event OnPageReset(string page)
 	difficultyOID_M = AddMenuOption("Difficulty", difficultyList[difficultyIndex])
@@ -294,6 +311,10 @@ endEvent
 ```
 
 ## Color Option
+A color option shows a color swatch dialog when selected. We handpicked the best colors in the world for you to choose from. Colors are passed as 0xRRGGBB hexadecimal numbers. So 0xFF0000 is red, 0xFFFFFF is white, 0x000000 is black etc.
+
+You have to set up the dialog parameters in `OnOptionColorOpen`, the selected color is received in `OnOptionColorAccept`.
+
 #### Functions:
 ```
 ; Add
@@ -353,6 +374,10 @@ endEvent
 ```
 
 ## Keymap Option
+A keymap option prompts the user to press a key have the option has been selected. It is not dialog-based, but the result generates a special event `OnOptionKeyMapChange` which is passed the pressed key.
+
+It's up to you to accept or discard the pressed key. This includes reacting to potential conflicts by checking `conflictControl` and `conflictName`. See the [Advanced Features](MCM-Advanced-Features) guide for more details on this topic.
+
 #### Functions:
 ```
 ; Add
