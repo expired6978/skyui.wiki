@@ -42,8 +42,56 @@ The event is called `OnPageReset` because each config menu supports up to 128 pa
 
 You may add up to 128 option entries per page. Each entry is indexed by its position from 0 to 127. The list that holds these options shows two entries per row. That makes a grid with 2 columns and 64 rows. First row holds options 0 and 1, second row 2 and 3, and so on. Last row holds options 126 and 127.
 
-To insert an option at a certain position, you can move the option cursor with `SetCursorPosition`, then call the function that adds the option. Example:
+To insert an option at a certain position, you can move the option cursor with `SetCursorPosition`, then call the function that adds the option.  
+For example
 ```
-SetCursorPosition(0)
+SetCursorPosition(3)
 AddToggleOption("Hello world?", true)
 ```
+adds a check box on the right half of the second row.
+
+Adding an option automatically forwards the cursor to the next entry. Which entry that is depends on the fill mode. There are two supported fill modes: `LEFT_TO_RIGHT`and `TOP_TO_BOTTOM`. You set them with `SetCursorFillMode`.
+
+```
+SetCursorFillMode(LEFT_TO_RIGHT)
+AddToggleOption("A", true)
+AddToggleOption("B", true)
+AddToggleOption("C", true)
+AddToggleOption("D", true)
+```
+results in
+```
+A | B
+C | D
+```
+```
+SetCursorFillMode(TOP_TO_BOTTOM)
+AddToggleOption("A", true)
+AddToggleOption("B", true)
+AddToggleOption("C", true)
+AddToggleOption("D", true)
+```
+results in
+```
+A |
+C |
+B |
+D |
+```
+You are free to change cursor position and fill mode at any time when adding options.
+
+Time to take a look at the functions to add options. We already used `AddToggleOption` in our last example, but there are more option types. Here's a complete list:
+* empty - An empty entry, used to add spacing between options without having to re-position the cursor.
+* header - A decorated header text.
+* text - A generic text/value pair.
+* toggle - A text/checkbox pair.
+* slider - A text/number pair, pops up a slider dialog when selected.
+* menu - A text/value pair, pops up a list dialog when selected.
+* color - A text/color pair, pops up a color swatch dailog when selected.
+* keymap - A text/keycode pair.
+
+For each option type, there's a `Add*Option` function.
+
+In our example, we will only use _empty_, _header_ and _toggle_:
+
+
