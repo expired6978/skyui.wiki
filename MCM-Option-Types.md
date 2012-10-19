@@ -108,7 +108,7 @@ int function AddSliderOption(string text, float value, string formatString = "",
 function SetSliderOptionValue(int option, float value, string formatString = "", bool noUpdate = false)
 function SetOptionFlags(int option, int flags, bool noUpdate = false)
 
-; Dialog parameters
+; Dialog setup
 function SetSliderDialogStartValue(float value)
 function SetSliderDialogDefaultValue(float value)
 function SetSliderDialogRange(float minValue, float maxValue)
@@ -140,7 +140,7 @@ int function AddMenuOption(string text, string value, int flags = 0)
 function SetMenuOptionValue(int option, string value, bool noUpdate = false)
 function SetOptionFlags(int option, int flags, bool noUpdate = false)
 
-; Dialog parameters
+; Dialog setup
 function SetMenuDialogStartIndex(int value)
 function SetMenuDialogDefaultIndex(int value)
 function SetMenuDialogOptions(string[] options)
@@ -171,7 +171,7 @@ int function AddColorOption(string text, int color, int flags = 0)
 function SetColorOptionValue(int option, int color, bool noUpdate = false)
 function SetOptionFlags(int option, int flags, bool noUpdate = false)
 
-; Dialog parameters
+; Dialog setup
 function SetColorDialogStartColor(int color)
 function SetColorDialogDefaultColor(int color)
 ```
