@@ -4,7 +4,7 @@ This guide introduces all available option types and explains how to use them.
 
 It's assumed that you read [MCM Quickstart](MCM-Quickstart) and understood the basic concepts behind creating a custom config menu. If not, you should do that before continuing here.
 
-These are all available options:
+These are all available option types:
 * [Empty Option](#Empty)
 * [Header Option](#Header)
 * [Text Option](#Text)
