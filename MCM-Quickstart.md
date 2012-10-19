@@ -170,7 +170,7 @@ event OnOptionSelect(int option)
 endEvent
 ```
 
-## Restoring Option Defaults
+## Option Defaults
 
 When the user requests an option to be reset to its default value, `OnOptionDefault` is executed. Implementing this is going to be straightforward, since it works the same way as `OnOptionSelect`:
 
@@ -186,7 +186,7 @@ event OnOptionDefault(int option)
 endEvent
 ```
 
-## Option Highlighting
+## Option Highlight Text
 
 You can display additional information about each of your options in the text field below the option list. Whenever the user highlights an option for about a second, `OnOptionHighlight` is executed. To set the option info text,  use `SetInfoText`:
 ```
@@ -194,9 +194,14 @@ event OnOptionHighlight(int option)
 	if (option == aOID)
 		SetInfoText("This is option A. It serves absolutely no purpose.\nDefault: false")
 	elseIf (option == bOID)
-		SetInfoText("This is option B. Unlike A, it serves absolutely no purpose.\nDefault: true")
+		SetInfoText("This is option B.\nOption B this is.\nDefault: true")
 	endIf
 endEvent
 ```
-As you can see, it's possible to have multi-line text by  inserting "\n". You should not use more than three lines though, otherwise might not look good anymore.
+As you can see, it's possible to have multi-line text by  inserting "\n". To leave some space between the panel and the bottombar, you should not use more than three lines though.
 
+## Conclusion
+
+This covered all the basic events every config menu should implement: `OnPageReset`, `OnOptionDefault` and `OptionHighlight`. For handling selection of simple option types, we've taken a look at `OnOptionSelect`.
+
+At this point you probably want to know how to use `slider`, `menu`, `keymap` etc. But to keep this guide brief, we'll discuss them somewhere else.
