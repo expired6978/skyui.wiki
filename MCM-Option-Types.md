@@ -34,12 +34,15 @@ endEvent
 ```
 
 ## Header Option
-A header option shows a decorated title text. It can be used to group several options together under a common category. Header options cannot be interacted with, so you don't have to save the OID.
+A header option shows a decorated title text. It can be used to group several options together under a common category. Header options cannot be interacted with, so you normally don't have to save the OID.
 
 #### Functions:
 ```
 ; Add
 int function AddHeaderOption(string text, int flags = 0)
+
+; Change
+function SetOptionFlags(int option, int flags, bool noUpdate = false)
 ```
 
 #### Example:
@@ -57,6 +60,7 @@ int function AddTextOption(string text, string value, int flags = 0)
 
 ; Change
 function SetTextOptionValue(int option, string value, bool noUpdate = false)
+function SetOptionFlags(int option, int flags, bool noUpdate = false)
 ```
 
 #### Events:
@@ -79,6 +83,7 @@ int function AddToggleOption(string text, bool checked, int flags = 0)
 
 ; Change
 function SetToggleOptionValue(int option, bool checked, bool noUpdate = false)
+function SetOptionFlags(int option, int flags, bool noUpdate = false)
 ```
 
 #### Events:
@@ -101,6 +106,7 @@ int function AddSliderOption(string text, float value, string formatString = "",
 
 ; Change
 function SetSliderOptionValue(int option, float value, string formatString = "", bool noUpdate = false)
+function SetOptionFlags(int option, int flags, bool noUpdate = false)
 
 ; Dialog parameters
 function SetSliderDialogStartValue(float value)
@@ -111,10 +117,10 @@ function SetSliderDialogInterval(float value)
 
 #### Events:
 ```
-; Dialog Open
+; Dialog open
 event OnOptionSliderOpen(int option)
 
-; Dialog Accept
+; Dialog accept
 event OnOptionSliderAccept(int option, float value)
 
 ; Highlight
@@ -125,5 +131,85 @@ event OnOptionDefault(int option)
 ```
 
 ## Menu Option
+#### Functions:
+```
+; Add
+int function AddMenuOption(string text, string value, int flags = 0)
+
+; Change
+function SetMenuOptionValue(int option, string value, bool noUpdate = false)
+function SetOptionFlags(int option, int flags, bool noUpdate = false)
+
+; Dialog parameters
+function SetMenuDialogStartIndex(int value)
+function SetMenuDialogDefaultIndex(int value)
+function SetMenuDialogOptions(string[] options)
+```
+
+#### Events:
+```
+; Dialog open
+event OnOptionMenuOpen(int option)
+
+; Dialog accept
+event OnOptionMenuAccept(int option, int index)
+
+; Highlight
+event OnOptionHighlight(int option)
+
+; Default
+event OnOptionDefault(int option)
+```
+
 ## Color Option
+#### Functions:
+```
+; Add
+int function AddColorOption(string text, int color, int flags = 0)
+
+; Change
+function SetColorOptionValue(int option, int color, bool noUpdate = false)
+function SetOptionFlags(int option, int flags, bool noUpdate = false)
+
+; Dialog parameters
+function SetColorDialogStartColor(int color)
+function SetColorDialogDefaultColor(int color)
+```
+
+#### Events:
+```
+; Dialog open
+event OnOptionColorOpen(int option)
+
+; Dialog accept
+event OnOptionColorAccept(int option, int color)
+
+; Highlight
+event OnOptionHighlight(int option)
+
+; Default
+event OnOptionDefault(int option)
+```
+
 ## Keymap Option
+#### Functions:
+```
+; Add
+int function AddKeyMapOption(string text, int keyCode, int flags = 0)
+
+; Change
+function SetKeyMapOptionValue(int option, int keyCode, bool noUpdate = false)
+function SetOptionFlags(int option, int flags, bool noUpdate = false)
+```
+
+#### Events:
+```
+; Select
+event OnOptionKeyMapChange(int option, int keyCode, string conflictControl = "", string conflictName = "")
+
+; Highlight
+event OnOptionHighlight(int option)
+
+; Default
+event OnOptionDefault(int option)
+```
