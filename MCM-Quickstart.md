@@ -21,5 +21,7 @@ Consequently, to create a new config menu for your mod, you have to
 The first thing you'll want to customize for you new config menu is the name that will be displayed in the control panel. You do this by setting the `ModName` property of your attached script in the Creation Kit property editor.
 You might also notice the `Pages` property while doing that - it can be ignored for now.
 
-This should be all it takes to make your menu show up in the control panel already. For now, it will just show an empty panel, but we are going to change in the following sections.
+This should be all it takes to make your menu show up in the control panel already. For now, it doesn't have any content and just shows an empty panel, but we are going to change in the following sections.
 
+## Adding options
+asdf
