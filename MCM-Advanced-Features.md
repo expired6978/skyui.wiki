@@ -1,1 +1,1 @@
-asdf
+Advanced people don't need guides.
