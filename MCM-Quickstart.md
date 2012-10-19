@@ -216,5 +216,5 @@ This covered all the basic events every config menu should implement: `OnPageRes
 Where you can go from here:
 * To learn how to use the other option types we didn't cover yet, check out the Option Type Reference.
 * The Advanced Features Guide explains - you guessed it - the more advanced features.
-* For a complete listing of all available events and functions, have a look at the [API Reference](wiki/MCM-API-Reference).
+* For a complete listing of all available events and functions, have a look at the [API Reference](MCM-API-Reference).
 * Have a look at our examples.
