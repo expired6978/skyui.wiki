@@ -1,1 +1,1 @@
-Advanced people don't need guides.
+People interested in advanced features shouldn't need guides.
