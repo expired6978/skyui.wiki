@@ -29,7 +29,7 @@ You customize your config menu by implementing these events, pretty much like yo
 
 For each of those events, you're expected to do certain things. An event that's generated when the user clicked a check box option, for example, expects you to react to that input.
 
-## Adding options
+## Adding Options
 The first event you should implement is
 ```
 event OnPageReset(string page)
