@@ -37,10 +37,10 @@ A header option shows a decorated title text. It can be used to group several op
 #### Functions:
 ```
 ; Add
-int function AddHeaderOption(string text, int flags = 0)
+int function AddHeaderOption(string text)
 
 ; Change
-function SetOptionFlags(int option, int flags, bool noUpdate = false)
+function SetOptionFlags(int option, int flags)
 ```
 
 #### Example:
@@ -56,11 +56,11 @@ A text option displays a generic text/value pair. What you do with it, is up to 
 #### Functions:
 ```
 ; Add
-int function AddTextOption(string text, string value, int flags = 0)
+int function AddTextOption(string text, string value)
 
 ; Change
-function SetTextOptionValue(int option, string value, bool noUpdate = false)
-function SetOptionFlags(int option, int flags, bool noUpdate = false)
+function SetTextOptionValue(int option, string value)
+function SetOptionFlags(int option, int flags)
 ```
 
 #### Events:
@@ -103,11 +103,11 @@ A toggle option displays a text label and a check box. There's not much more to 
 #### Functions:
 ```
 ; Add
-int function AddToggleOption(string text, bool checked, int flags = 0)
+int function AddToggleOption(string text, bool checked)
 
 ; Change
-function SetToggleOptionValue(int option, bool checked, bool noUpdate = false)
-function SetOptionFlags(int option, int flags, bool noUpdate = false)
+function SetToggleOptionValue(int option, bool checked)
+function SetOptionFlags(int option, int flags)
 ```
 
 #### Events:
@@ -154,11 +154,11 @@ Once the user has accepted a new value, `OnOptionSliderAccept` is executed. The 
 #### Functions:
 ```
 ; Add
-int function AddSliderOption(string text, float value, string formatString = "", int flags = 0)
+int function AddSliderOption(string text, float value, string formatString = "")
 
 ; Change
-function SetSliderOptionValue(int option, float value, string formatString = "", bool noUpdate = false)
-function SetOptionFlags(int option, int flags, bool noUpdate = false)
+function SetSliderOptionValue(int option, float value, string formatString = "")
+function SetOptionFlags(int option, int flags)
 
 ; Dialog setup
 function SetSliderDialogStartValue(float value)
@@ -239,11 +239,11 @@ When adding a `OnInit` to your script, don't forget to call `parent.OnInit()` fi
 #### Functions:
 ```
 ; Add
-int function AddMenuOption(string text, string value, int flags = 0)
+int function AddMenuOption(string text, string value)
 
 ; Change
-function SetMenuOptionValue(int option, string value, bool noUpdate = false)
-function SetOptionFlags(int option, int flags, bool noUpdate = false)
+function SetMenuOptionValue(int option, string value)
+function SetOptionFlags(int option, int flags)
 
 ; Dialog setup
 function SetMenuDialogStartIndex(int value)
@@ -318,11 +318,11 @@ You have to set up the dialog parameters in `OnOptionColorOpen`, the selected co
 #### Functions:
 ```
 ; Add
-int function AddColorOption(string text, int color, int flags = 0)
+int function AddColorOption(string text, int color)
 
 ; Change
-function SetColorOptionValue(int option, int color, bool noUpdate = false)
-function SetOptionFlags(int option, int flags, bool noUpdate = false)
+function SetColorOptionValue(int option, int color)
+function SetOptionFlags(int option, int flags)
 
 ; Dialog setup
 function SetColorDialogStartColor(int color)
@@ -381,17 +381,17 @@ It's up to you to accept or discard the pressed key. This includes reacting to p
 #### Functions:
 ```
 ; Add
-int function AddKeyMapOption(string text, int keyCode, int flags = 0)
+int function AddKeyMapOption(string text, int keyCode)
 
 ; Change
-function SetKeyMapOptionValue(int option, int keyCode, bool noUpdate = false)
-function SetOptionFlags(int option, int flags, bool noUpdate = false)
+function SetKeyMapOptionValue(int option, int keyCode)
+function SetOptionFlags(int option, int flags)
 ```
 
 #### Events:
 ```
 ; Select
-event OnOptionKeyMapChange(int option, int keyCode, string conflictControl = "", string conflictName = "")
+event OnOptionKeyMapChange(int option, int keyCode, string conflictControl, string conflictName)
 
 ; Highlight
 event OnOptionHighlight(int option)
@@ -413,7 +413,7 @@ event OnPageReset(string page)
 endEvent
 
 
-event OnOptionKeyMapChange(int option, int keyCode, string conflictControl = "", string conflictName = "")
+event OnOptionKeyMapChange(int option, int keyCode, string conflictControl, string conflictName)
 	if (option == keyOID_K)
 		myKey = keyCode
 		SetKeyMapOptionValue(keyOID_K, myKey)
