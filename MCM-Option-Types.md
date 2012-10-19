@@ -200,7 +200,7 @@ event OnOptionSliderOpen(int option)
 		SetSliderDialogStartValue(duration)
 		SetSliderDialogDefaultValue(1.5)
 		SetSliderDialogRange(1.0, 24.0)
-		SetSliderDialogInterval(0.0)
+		SetSliderDialogInterval(0.5)
 
 	endIf
 endEvent
