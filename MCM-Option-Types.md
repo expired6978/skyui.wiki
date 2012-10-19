@@ -14,7 +14,7 @@ These are all available options:
 * [Color Option](#Color)
 * [Keymap Option](#Keymap)
 
-Adding options works pretty much the same for all types in `OnPageReset`, same goes for `OnOptionHighlight` and `OnOptionDefault`. Where they differ is in how option selection is handled.
+Adding options works pretty much the same for all types in `OnPageReset`, same goes for `OnOptionHighlight` and `OnOptionDefault`. Where they differ is how option selection is handled.
 
 ## Empty Option
 
