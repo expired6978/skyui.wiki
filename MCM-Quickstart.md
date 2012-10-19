@@ -55,7 +55,6 @@ Adding an option automatically forwards the cursor to the next entry. Which entr
 <table width="100%">
 <tr valign="top">
 <td>
-Input:
 ```
 SetCursorFillMode(LEFT_TO_RIGHT)
 AddToggleOption("A", true)
@@ -70,7 +69,6 @@ C | D
 ```
 </td>
 <td>
-Input:
 ```
 
 SetCursorFillMode(TOP_TO_BOTTOM)
