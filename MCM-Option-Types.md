@@ -17,12 +17,113 @@ These are all available option types:
 Adding options works pretty much the same for all types in `OnPageReset`, same goes for `OnOptionHighlight` and `OnOptionDefault`. Where they differ is how option selection is handled.
 
 ## Empty Option
+Empty options are used to add empty space between other options. They cannot be interacted with, hence you don't have to save their OID.
 
+#### Related functions:
+```
+int function AddEmptyOption()
+	{Adds an empty option, which can be used for padding instead of manually re-positioning the cursor}
+endFunction
+```
+
+#### Example:
+```
+event OnPageReset(string a_page)
+	AddEmptyOption()
+endEvent
+```
 
 ## Header Option
+A header option shows a decorated title text. It can be used to group several options together under a common category. Header options cannot be interacted with, so you don't have to save the OID.
+
+#### Functions:
+```
+; Add
+int function AddHeaderOption(string text, int flags = 0)
+```
+
+#### Example:
+```
+event OnPageReset(string page)
+	AddHeaderOption("Gameplay")
+endEvent
+```
+
 ## Text Option
+#### Functions:
+```
+; Add
+int function AddTextOption(string text, string value, int flags = 0)
+
+; Change
+function SetTextOptionValue(int option, string value, bool noUpdate = false)
+```
+
+#### Events:
+```
+; Select
+event OnOptionSelect(int option)
+
+; Highlight
+event OnOptionHighlight(int option)
+
+; Default
+event OnOptionDefault(int option)
+```
+
 ## Toggle Option
+#### Functions:
+```
+; Add
+int function AddToggleOption(string text, bool checked, int flags = 0)
+
+; Change
+function SetToggleOptionValue(int option, bool checked, bool noUpdate = false)
+```
+
+#### Events:
+```
+; Select
+event OnOptionSelect(int option)
+
+; Highlight
+event OnOptionHighlight(int option)
+
+; Default
+event OnOptionDefault(int option)
+```
+
 ## Slider Option
+#### Functions:
+```
+; Add
+int function AddSliderOption(string text, float value, string formatString = "", int flags = 0)
+
+; Change
+function SetSliderOptionValue(int option, float value, string formatString = "", bool noUpdate = false)
+
+; Dialog parameters
+function SetSliderDialogStartValue(float value)
+function SetSliderDialogDefaultValue(float value)
+function SetSliderDialogRange(float minValue, float maxValue)
+function SetSliderDialogInterval(float value)
+```
+
+#### Events:
+```
+; Dialog Open
+event OnOptionSliderOpen(int option)
+
+; Dialog Accept
+event OnOptionSliderAccept(int option, float value)
+
+; Highlight
+event OnOptionHighlight(int option)
+
+; Default
+event OnOptionDefault(int option)
+```
+
 ## Menu Option
 ## Color Option
 ## Keymap Option
