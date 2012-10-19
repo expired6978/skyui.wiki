@@ -74,8 +74,8 @@ AddToggleOption("D", true)
 results in
 ```
 A |
-C |
 B |
+C |
 D |
 ```
 You are free to change cursor position and fill mode at any time when adding options.
@@ -138,7 +138,7 @@ int bOID
 
 ; Toggle states
 bool aVal = false;
-bool bVal = false;
+bool bVal = true;
 
 event OnPageReset(string page)
 	AddHeaderOption("Group 1")
@@ -170,6 +170,33 @@ event OnOptionSelect(int option)
 endEvent
 ```
 
-## Handling Default
+## Restoring Option Defaults
 
-/ragequit
+When the user requests an option to be reset to its default value, `OnOptionDefault` is executed. Implementing this is going to be straightforward, since it works the same way as `OnOptionSelect`:
+
+```
+event OnOptionDefault(int option)
+	if (option == aOID)
+		aVal = false ; default value
+		SetToggleOptionValue(aOID, aVal)
+	elseIf (option == bOID)
+		bVal = true ; default value
+		SetToggleOptionValue(bOID, bVal)
+	endIf
+endEvent
+```
+
+## Option Highlighting
+
+You can display additional information about each of your options in the text field below the option list. Whenever the user highlights an option for about a second, `OnOptionHighlight` is executed. To set the option info text,  use `SetInfoText`:
+```
+event OnOptionHighlight(int option)
+	if (option == aOID)
+		SetInfoText("This is option A. It serves absolutely no purpose.\nDefault: false")
+	elseIf (option == bOID)
+		SetInfoText("This is option B. Unlike A, it serves absolutely no purpose.\nDefault: true")
+	endIf
+endEvent
+```
+As you can see, it's possible to have multi-line text by  inserting "\n". You should not use more than three lines though, otherwise might not look good anymore.
+
