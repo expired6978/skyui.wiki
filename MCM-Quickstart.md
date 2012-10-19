@@ -21,7 +21,29 @@ Consequently, to create a new config menu for your mod, you have to
 The first thing you'll want to customize for you new config menu is the name that will be displayed in the control panel. You do this by setting the `ModName` property of your attached script in the Creation Kit property editor.
 You might also notice the `Pages` property while doing that - it can be ignored for now.
 
-This should be all it takes to make your menu show up in the control panel already. For now, it doesn't have any content and just shows an empty panel, but we are going to change in the following sections.
+That's all it takes to make your menu show up in the control panel. For now, it doesn't have any content and just shows an empty panel, but we are going to change in the next sections.
+
+## Customizing your Config Menu
+As you may recall, the config menu script you created extends `SKI_ConfigBase`. `SKI_ConfigBase` provides several events that are executed when the user interacts with the config menu.
+You customize your config menu by implementing these events, pretty much like you would implement `OnUpdate` or `OnInit` for other scripts.
+
+For each of those events, you're expected to do certain things. An event that's generated when the user clicked a check box option, for example, expects you to react to that input.
 
 ## Adding options
-asdf
+The first event you should implement is
+```
+event OnPageReset(string page)
+	{Called when a new page is selected, including the initial empty page}
+endEvent
+```
+The config panel keeps very little internal state. It doesn't remember all the options for all the menus it manages. Instead, whenever the active config menu changes, or even when the page changes, the current content is completely cleared and forgotten. The config panel then calls `OnPageReset` on the active config menu, and in this event you are supposed to add content to the option list - or in other words: to fill the current page.
+
+The event is called `OnPageReset` because each config menu supports up to 128 pages you can use to structure your options. You don't have to use multiple pages though - in this first example, we won't do it either. The initial page when selecting a mod in the config panel is the default page "".
+
+You may add up to 128 option entries per page. Each entry is indexed by its position from 0 to 127. The list that holds these options shows two entries per row. That makes a grid with 2 columns and 64 rows. First row holds options 0 and 1, second row 2 and 3, and so on. Last row holds options 126 and 127.
+
+To insert an option at a certain position, you can move the option cursor with `SetCursorPosition`, then call the function that adds the option. Example:
+```
+SetCursorPosition(0)
+AddToggleOption("Hello world?", true)
+```
