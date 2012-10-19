@@ -75,6 +75,28 @@ event OnOptionHighlight(int option)
 event OnOptionDefault(int option)
 ```
 
+#### Example:
+```
+; OID
+int counterOID_T ; _T for text
+
+; State
+int counter = 0
+
+
+event OnPageReset(string page)
+	counterOID_T = AddTextOption("Select Counter", counter)
+endEvent
+
+
+event OnOptionSelect(int option)
+	if (option == counterOID_T)
+		counter += 1
+		SetTextOptionValue(counterOID_T, counter)
+	endIf
+endEvent
+```
+
 ## Toggle Option
 #### Functions:
 ```
@@ -96,6 +118,28 @@ event OnOptionHighlight(int option)
 
 ; Default
 event OnOptionDefault(int option)
+```
+
+#### Example:
+```
+; OID
+int toggleOID_B ; _B for toggle
+
+; State
+bool toggleState = false
+
+
+event OnPageReset(string page)
+	toggleOID_B = AddToggleOption("My Checkbox", toggleState)
+endEvent
+
+
+event OnOptionSelect(int option)
+	if (option == toggleOID_B)
+		toggleState = !toggleState
+		SetTextOptionValue(toggleOID_B, toggleState)
+	endIf
+endEvent
 ```
 
 ## Slider Option
@@ -130,6 +174,53 @@ event OnOptionHighlight(int option)
 event OnOptionDefault(int option)
 ```
 
+#### Example:
+```
+; OID
+int frequencyOID_S ; _S for slider
+int durationOID_S ; _S for slider
+
+; State
+float frequency = 2
+float duration = 30
+
+
+event OnPageReset(string page)
+	frequencyOID_S = AddSliderOption("How often?", frequency, "Every {0} days")
+	durationOID_S = AddSliderOption("How long?", duration, "For {0} minutes")
+endEvent
+
+
+event OnOptionSliderOpen(int option)
+	if (option == frequencyOID_S)
+		SetSliderDialogStartValue(frequency)
+		SetSliderDialogDefaultValue(2.0)
+		SetSliderDialogRange(1.0,  14.0)
+		SetSliderDialogInterval(1.0)
+
+	elseIf (option == durationOID_S)
+		SetSliderDialogStartValue(duration)
+		SetSliderDialogDefaultValue(30)
+		SetSliderDialogRange(0, 120)
+		SetSliderDialogInterval(5.0)
+
+	endIf
+endEvent
+
+
+event OnOptionSliderAccept(int option, float value)
+	if (option == frequencyOID_S)
+		frequency = value
+		SetSliderOptionValue(frequencyOID_S, frequency, "Every {0} days")
+
+	elseIf (option == durationOID_S)
+		duration = value
+		SetSliderOptionValue(durationOID_S, duration, "For {0} minutes")
+
+	endIf
+endEvent
+```
+
 ## Menu Option
 #### Functions:
 ```
@@ -159,6 +250,49 @@ event OnOptionHighlight(int option)
 
 ; Default
 event OnOptionDefault(int option)
+```
+
+#### Example:
+```
+; List
+string[] difficultyList
+
+; OID
+int difficultyOID_M ; _M for menu
+
+; State
+int difficultyIndex = 1
+
+
+event OnInit()
+	super.OnInit()
+
+	difficultyList = new string[3]
+	difficultyList[0] = "Easy"
+	difficultyList[1] = "Normal"
+	difficultyList[2] = "Hard"
+endEvent
+
+event OnPageReset(string page)
+	difficultyOID_M = AddMenuOption("Difficulty", difficultyList[difficultyIndex])
+endEvent
+
+
+event OnOptionMenuOpen(int option)
+	if (option == difficultyOID_M)
+		SetMenuDialogOptions(difficultyList)
+		SetMenuDialogStartIndex(difficultyIndex)
+		SetMenuDialogDefaultIndex(1)
+	endIf
+endEvent
+
+
+event OnOptionMenuAccept(int option, int index)
+	if (option == difficultyOID_M)
+		difficultyIndex = index
+		SetMenuOptionValue(difficultyOID_M, difficultyList[difficultyIndex])
+	endIf
+endEvent
 ```
 
 ## Color Option
@@ -191,6 +325,35 @@ event OnOptionHighlight(int option)
 event OnOptionDefault(int option)
 ```
 
+#### Example:
+```
+; OID
+int colorOID_C ; _C for color
+
+int favColor = 0xFF0000
+
+
+event OnPageReset(string page)
+	colorOID_C = AddColorOption("Favorite color", favColor)
+endEvent
+
+
+event OnOptionColorOpen(int option)
+	if (option == colorOID_C)
+		SetColorDialogStartColor(color)
+		SetColorDialogDefaultColor(0xFF0000)
+	endIf
+endEvent
+
+
+event OnOptionColorAccept(int option, int color)
+	if (option == colorOID_C)
+		favColor = color
+		SetColorOptionValue(colorOID_C, favColor)
+	endIf
+endEvent
+```
+
 ## Keymap Option
 #### Functions:
 ```
@@ -212,4 +375,25 @@ event OnOptionHighlight(int option)
 
 ; Default
 event OnOptionDefault(int option)
+```
+
+#### Example:
+```
+; OID
+int keyOID_K ; _K for Keymap
+
+int myKey = 37 ; K
+
+
+event OnPageReset(string page)
+	keyOID_K = AddKeyMapOption("My Hotkey", myKey)
+endEvent
+
+
+event OnOptionKeyMapChange(int option, int keyCode, string conflictControl = "", string conflictName = "")
+	if (option == keyOID_K)
+		myKey = keyCode
+		SetKeyMapOptionValue(keyOID_K, myKey)
+	endIf
+endEvent
 ```
