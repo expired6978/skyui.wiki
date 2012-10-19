@@ -208,3 +208,4 @@ Where you can go from here:
 * To learn how to use the other option types we didn't cover yet, check out the Option Type Reference.
 * The Advanced Features Guide explains - you guessed it - the more advanced features.
 * For a complete listing of the SKI_ConfigMenu API, have a look at the API Reference.
+* Have a look at our examples.
