@@ -204,4 +204,7 @@ As you can see, it's possible to have multi-line text by  inserting "\n". To lea
 
 This covered all the basic events every config menu should implement: `OnPageReset`, `OnOptionDefault` and `OptionHighlight`. For handling selection of simple option types, we've taken a look at `OnOptionSelect`.
 
-At this point you probably want to know how to use `slider`, `menu`, `keymap` etc. But to keep this guide brief, we'll discuss them somewhere else.
+Where you can go from here:
+* To learn how to use the other option types we didn't cover yet, check out the Option Type Reference.
+* The Advanced Features Guide explains - you guessed it - the more advanced features.
+* For a complete listing of the SKI_ConfigMenu API, have a look at the API Reference.
