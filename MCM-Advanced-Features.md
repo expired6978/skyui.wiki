@@ -8,4 +8,4 @@ Topics to cover:
 * Grouped updating
 * Keymap conflict management
 * Script versioning
-* Loading/Unloading custom content
+* Loading/unloading custom content
