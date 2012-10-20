@@ -89,7 +89,7 @@ D |
 </table>
 You are free to change cursor position and fill mode at any time when adding options.
 
-Time to take a look at the functions to add options. We already used `AddToggleOption` in our last example, but there are more option types. Here's a complete list:
+Let's have a look at the functions to add the actual options. We already used `AddToggleOption` in our last example, but there are more option types. Here's a complete list:
 * empty - An empty entry, used to add spacing between options without having to re-position the cursor.
 * header - A decorated header text.
 * text - A generic text/value pair.
