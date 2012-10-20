@@ -102,7 +102,7 @@ Let's have a look at the functions to add the actual options. We already used `A
 For each option type, there's a `Add*Option` function.  
 In this guide, we will only use _empty_, _header_ and _toggle_.
 
-So let's implement `OnPageReset`:
+Here's an implementation of `OnPageReset`:
 ```
 ; Toggle states
 bool aVal = false;
@@ -129,7 +129,7 @@ event OnPageReset(string page)
 	AddToggleOption("D", dVal)
 endEvent
 ```
-Now, when opening our config menu, it shows a bunch of fancy check boxes. But when selecting them, nothing happens (which is normal at this point). Let's address this next.
+Now, when opening our config menu, it shows a bunch of fancy check boxes. But when selecting them, nothing happens (which is normal at this point). This is going to be addressed in the next section.
 
 ## Handling Option Selection
 
