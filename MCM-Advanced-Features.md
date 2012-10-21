@@ -15,9 +15,9 @@ Topics to cover:
 
 If your config menu contains a lot of options, you might want to consider diving them into several categories. Or, even if all options would fit into a single page, it might still be a good idea to separate general from advanced settings.
 
-For this purpose config menus can have multiple pages. Setting them up is straightforward:
+For this purpose config menus support multiple pages. Setting them up is straightforward.
 
-#### Setting the page names
+#### Page names
 Define your page names by setting the `Pages` property of your config menu. You can either do that in the Creation Kit property editor, just like you set `ModName`, or you can do it in the `OnInit` of your script. An example for the scripted variant:
 ```
 event OnInit()
@@ -29,7 +29,7 @@ endEvent
 ```
 Now, whenever your config menu is active, the list of pages will be shown below the mod name.
 
-#### Setting up the page contents
+#### Page content
 In general, setting up options for multiple pages works exactly the same as using a single page; you add them in `OnPageReset`. The only difference is that you check the `page` parameter when deciding which options to add:
 ```
 event OnPageReset(string page)
