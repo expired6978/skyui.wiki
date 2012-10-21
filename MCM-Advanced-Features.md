@@ -48,10 +48,10 @@ Since each option ID is unique, for all the other events it won't matter which o
 In this scenario, it's helpful being able to check the current page even outside of `OnPageReset`; you do that by accessing the `CurrentPage` property:
 ```
 event OnOptionSelect(int option)
-	if (CurrentPage == "Page 1")
-		HandlePage1OptionSelect(option)
-	elseIf (CurrentPage == "Page 2)
-		HandlePage2OptionSelect(option)
+	if (CurrentPage == "Gameplay")
+		HandleGameplayOptionSelect(option)
+	elseIf (CurrentPage == "Immersion")
+		HandleImmersionOptionSelect(option)
 	endIf
 endIf
 ```
