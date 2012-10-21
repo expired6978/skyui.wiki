@@ -73,7 +73,7 @@ Set these in the script properties in the Creation Kit, or in the script itself.
 ***
 
 #### <a id="CurrentPage"></a> `string CurrentPage`
-Holds the name of the page that's currently active. _Read-only_.
+Holds the name of the page that's currently active. _Read only_.
 
 ##### Usage:
 Use this to get the active page name in events that aren't passed the page name as an argument.
