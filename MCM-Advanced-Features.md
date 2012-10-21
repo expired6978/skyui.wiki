@@ -55,4 +55,4 @@ event OnOptionSelect(int option)
 	endIf
 endIf
 ```
-Be aware that this makes moving around options between several pages, or renaming pages, slightly more tedious, since you have to change more than just `OnPageReset`.
+Be aware that this makes moving around options between several pages, or renaming pages, slightly more tedious, since you have to change more than just `OnPageReset` when doing so.
