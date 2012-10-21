@@ -99,7 +99,7 @@ Called when a new page is selected, including the initial empty page.
 * page - The name of the the current page, or "" if no page is selected.
 
 ##### Usage:
-[Position the cursor and add options](#OnResetFunctions) to the current page. Each added option is assign an option ID, which is unique for the current page.
+[Position the cursor and add options](#OnResetFunctions) to the current page. Each added option is assigned a unique option ID.
 
 ***
 
