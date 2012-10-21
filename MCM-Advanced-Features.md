@@ -43,7 +43,7 @@ endEvent
 By default, after selecting your mod from the main list, no page is active and the `page` parameter is is `""`. Since we didn't handle this case in our example, the option list will be blank until the user has chosen a page. On way to fill that void is adding a custom logo of your mod . For further details on this topic, see Loading custom content.
 
 #### Pages and other events
-Since each option ID is unique, for all the other events it won't matter which option a page is on. However, if you have a lot of options, you may want to spread your code over several functions instead of doing it all in the event handler itself.
+Since each option ID is unique, for all the other events it won't matter which option a page is on. However, if you have a lot of options, you may want to spread your code over several functions.
 
 In this scenario, it's helpful being able to check the current page even outside of `OnPageReset`; you do that by accessing the `CurrentPage` property:
 ```
