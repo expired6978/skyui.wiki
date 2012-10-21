@@ -9,3 +9,4 @@ Topics to cover:
 * Keymap conflict management
 * Script versioning
 * Loading/unloading custom content
+* Localization
