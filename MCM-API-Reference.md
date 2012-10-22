@@ -458,7 +458,7 @@ Has to be called manually after [LoadCustomContent](#LoadCustomContent) was used
 ##### Parameters:
 * option - The option ID.
 * value - The new option value.
-* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+* noUpdate (optional) - If true, the option display is not immediately updated, so several setter calls can be grouped together.
 
 ##### Context:
 [OnOptionSelect](#OnOptionSelect), [OnOptionDefault](#OnOptionDefault)
@@ -470,7 +470,7 @@ Has to be called manually after [LoadCustomContent](#LoadCustomContent) was used
 ##### Parameters:
 * option - The option ID.
 * checked - The new check box state.
-* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+* noUpdate (optional) - If true, the option display is not immediately updated, so several setter calls can be grouped together.
 
 ##### Context:
 [OnOptionSelect](#OnOptionSelect), [OnOptionDefault](#OnOptionDefault)
@@ -483,7 +483,7 @@ Has to be called manually after [LoadCustomContent](#LoadCustomContent) was used
 * option - The option ID.
 * value - The new option value.
 * formatString (optional) - The new format string.
-* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+* noUpdate (optional) - If true, the option display is not immediately updated, so several setter calls can be grouped together.
 
 ##### Context:
 [OnOptionSliderAccept](#OnOptionSliderAccept), [OnOptionDefault](#OnOptionDefault)
@@ -495,7 +495,7 @@ Has to be called manually after [LoadCustomContent](#LoadCustomContent) was used
 ##### Parameters:
 * option - The option ID.
 * value - The new option value.
-* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+* noUpdate (optional) - If true, the option display is not immediately updated, so several setter calls can be grouped together.
 
 ##### Context:
 [OnOptionMenuAccept](#OnOptionMenuAccept), [OnOptionDefault](#OnOptionDefault)
@@ -507,7 +507,7 @@ Has to be called manually after [LoadCustomContent](#LoadCustomContent) was used
 ##### Parameters:
 * option - The option ID.
 * color - The new color (0xRRGGBB).
-* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+* noUpdate (optional) - If true, the option display is not immediately updated, so several setter calls can be grouped together.
 
 ##### Context:
 [OnOptionColorAccept](#OnOptionColorAccept), [OnOptionDefault](#OnOptionDefault)
@@ -519,7 +519,7 @@ Has to be called manually after [LoadCustomContent](#LoadCustomContent) was used
 ##### Parameters:
 * option - The option ID.
 * keyCode - The new keycode.
-* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+* noUpdate (optional) - If true, the option display is not immediately updated, so several setter calls can be grouped together.
 
 ##### Context:
 [OnOptionKeyMapChange](#OnOptionKeyMapChange), [OnOptionDefault](#OnOptionDefault)
@@ -536,7 +536,7 @@ Accepted flags are
 ##### Parameters:
 * option - The option ID.
 * flags - The new option flags.
-* noUpdate (optional) - If true, the option display not immediately updated so several setter calls can be grouped together.
+* noUpdate (optional) - If true, the option display is not immediately updated, so several setter calls can be grouped together.
 
 ##### Examples:
 * `SetOptionFlags(x, OPTION_FLAG_DISABLED)` to disable an option.
