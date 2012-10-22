@@ -38,9 +38,6 @@ A header option shows a decorated title text. It can be used to group several op
 ```
 ; Add
 int function AddHeaderOption(string text)
-
-; Change
-function SetOptionFlags(int option, int flags)
 ```
 
 #### Example:
@@ -60,7 +57,6 @@ int function AddTextOption(string text, string value)
 
 ; Change
 function SetTextOptionValue(int option, string value)
-function SetOptionFlags(int option, int flags)
 ```
 
 #### Events:
@@ -107,7 +103,6 @@ int function AddToggleOption(string text, bool checked)
 
 ; Change
 function SetToggleOptionValue(int option, bool checked)
-function SetOptionFlags(int option, int flags)
 ```
 
 #### Events:
@@ -158,7 +153,6 @@ int function AddSliderOption(string text, float value, string formatString = "")
 
 ; Change
 function SetSliderOptionValue(int option, float value, string formatString = "")
-function SetOptionFlags(int option, int flags)
 
 ; Dialog setup
 function SetSliderDialogStartValue(float value)
@@ -243,7 +237,6 @@ int function AddMenuOption(string text, string value)
 
 ; Change
 function SetMenuOptionValue(int option, string value)
-function SetOptionFlags(int option, int flags)
 
 ; Dialog setup
 function SetMenuDialogStartIndex(int value)
@@ -322,7 +315,6 @@ int function AddColorOption(string text, int color)
 
 ; Change
 function SetColorOptionValue(int option, int color)
-function SetOptionFlags(int option, int flags)
 
 ; Dialog setup
 function SetColorDialogStartColor(int color)
@@ -385,7 +377,6 @@ int function AddKeyMapOption(string text, int keyCode)
 
 ; Change
 function SetKeyMapOptionValue(int option, int keyCode)
-function SetOptionFlags(int option, int flags)
 ```
 
 #### Events:
