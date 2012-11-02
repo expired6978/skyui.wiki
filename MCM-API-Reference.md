@@ -641,7 +641,7 @@ Accepted flags are
 
 ***
 
-#### <a id="ShowMessage"></a> `ShowMessage(string message, bool withCancel = true, string acceptLabel = ..., string cancelLabel = ...)`
+##### <a id="ShowMessage"></a> `ShowMessage(string message, bool withCancel = true, string acceptLabel = ..., string cancelLabel = ...)`
 Shows a message dialog.
 
 This function works similar to `Message.Show`, so it will pause the script and wait until the user closed the dialog. The return value indicates whether the dialog was accepted or canceled.
