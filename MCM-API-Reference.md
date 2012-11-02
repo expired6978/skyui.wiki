@@ -47,6 +47,8 @@
 * [SetOptionFlags](#SetOptionFlags)
 * [SetTextOptionValue](#SetTextOptionValue), [SetToggleOptionValue](#SetToggleOptionValue), [SetSliderOptionValue](#SetSliderOptionValue),
 [SetMenuOptionValue](#SetMenuOptionValue), [SetColorOptionValue](#SetColorOptionValue), [SetKeyMapOptionValue](#SetKeyMapOptionValue)
+* [ShowMessage](#ShowMessage)
+* [ForcePageReset](#ForcePageReset)
 
 ###### <a id="SliderFunctions"></a>
 * [SetSliderDialogStartValue](#SetSliderDialogStartValue), [SetSliderDialogDefaultValue](#SetSliderDialogDefaultValue), [SetSliderDialogRange](#SetSliderDialogRange), [SetSliderDialogInterval](#SetSliderDialogInterval)
@@ -56,9 +58,6 @@
 
 ###### <a id="ColorFunctions"></a>
 * [SetColorDialogStartColor](#SetColorDialogStartColor), [SetColorDialogDefaultColor](#SetColorDialogDefaultColor)
-
-######
-* [ShowMessage](#ShowMessage)
 
 ## Properties
 #### <a id="ModName"></a> `string ModName`
@@ -666,6 +665,14 @@ This function works similar to `Message.Show`, so it will pause the script and w
 
 ##### Return value:
 `true` if the user accepted the dialog, `false` if it was canceled.
+
+##### Context:
+[OnOptionSelect](#OnOptionSelect), [OnOptionSliderAccept](#OnOptionSliderAccept), [OnOptionMenuAccept](#OnOptionMenuAccept), [OnOptionColorAccept](#OnOptionColorAccept), [OnOptionKeyMapChange](#OnOptionKeyMapChange), [OnOptionDefault](#OnOptionDefault)
+
+***
+
+#### <a id="ForcePageReset"></a> `ForcePageReset()`
+Forces [OnPageReset](#OnPageReset) to be executed again after the current event has completed.
 
 ##### Context:
 [OnOptionSelect](#OnOptionSelect), [OnOptionSliderAccept](#OnOptionSliderAccept), [OnOptionMenuAccept](#OnOptionMenuAccept), [OnOptionColorAccept](#OnOptionColorAccept), [OnOptionKeyMapChange](#OnOptionKeyMapChange), [OnOptionDefault](#OnOptionDefault)
