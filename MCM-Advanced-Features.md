@@ -70,5 +70,36 @@ $Barters	Barters
 ...
 ```
 
-Whenever the contents of a text field in UI match a key in this file, it's replaced with the translated value.
-Even without SKSE, you could add your own translations by modifying the original translates file. The problem is that this would lead to conflicts if multiple mods want to extend this file. That's why SKSE adds support to load translations from additional files. For each active mod in the load order, `Data/Interface/Translations/modname_LANGUAGE.txt` is checked for translations, where `modname` is replaced by the name of the mod data file (i.e. `SkyUI_ENGLISH.txt`, if the data file is `SkyUI.esp`). The translation format is the same as described above.
+Whenever the contents of a textfield in UI match a key in this file, it's replaced with the translated value.
+Even without SKSE, you could add your own translations by modifying the original translates file. The problem is that this would lead to conflicts if multiple mods want to extend this file.
+
+That's why SKSE adds support to load translations from additional files. For each active mod in the load order, `Data/Interface/Translations/modname_LANGUAGE.txt` is checked for translations, where `modname` is replaced by the name of the mod data file (i.e. `SkyUI_ENGLISH.txt`, if the data file is `SkyUI.esp`). The translation format is the same as described above.
+
+Be aware, however, that these translations only work, if the textfield contents match the translation key exactly. Given
+```
+$Hello	Hello
+```
+`"$Hello"` results in `"Hello"`, but `"$Hello World"` stays `"$Hello World"`.
+
+#### Example
+
+If your mod is named `MyMod.esp`, localize your page names by adding
+```
+$General	General
+$Advanced	Advanced
+$Help	Help
+```
+to `Data/Interface/Translations/MyMod_ENGLISH.txt`,
+```
+$General	Allgemein
+$Advanced	Fortgeschritten
+$Help	Hilfe
+```
+to `Data/Interface/Translations/MyMod_GERMAN.txt` etc.
+
+Then, in the config menu, name your pages accordingly:
+```
+Pages[0] = "$General"
+Pages[1] = "$Advanced"
+Pages[2] = "$Help"
+```
