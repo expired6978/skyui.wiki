@@ -661,7 +661,7 @@ This function works similar to `Message.Show`, so it will pause the script and w
 * message - The message string. Use \n for line breaks.
 * withCancel (optional) - Show accept and cancel options. Otherwise, only the accept button is visible.
 * acceptLabel (optional) - The text label used for the accept button. Default is localized `Accept`.
-* acceptLabel (optional) - The text label used for the cancel button. Default is localized `Cancel`.
+* cancelLabel (optional) - The text label used for the cancel button. Default is localized `Cancel`.
 
 ##### Return value:
 `true` if the user accepted the dialog, `false` if it was canceled.
