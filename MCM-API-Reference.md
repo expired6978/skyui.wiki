@@ -11,6 +11,8 @@
 
 ######
 * [OnConfigRegister](#OnConfigRegister)
+* [OnConfigOpen](#OnConfigOpen)
+* [OnConfigClose](#OnConfigClose)
 * [OnPageReset](#OnPageReset)
 * [OnOptionHighlight](#OnOptionHighlight)
 * [OnOptionDefault](#OnOptionDefault)
@@ -84,6 +86,16 @@ Use this to get the active page name in events that aren't passed the page name 
 ## Events
 #### <a id="OnConfigRegister"></a> `OnConfigRegister()`
 Called when the config menu registered successfully.
+
+***
+
+#### <a id="OnConfigOpen"></a> `OnConfigOpen()`
+Called when the config menu is opened.
+
+***
+
+#### <a id="OnConfigClose"></a> `OnConfigClose()`
+Called when the config menu is closed.
 
 ***
 
