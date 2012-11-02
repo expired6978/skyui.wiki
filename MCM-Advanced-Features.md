@@ -81,6 +81,8 @@ $Hello	Hello
 ```
 `"$Hello"` results in `"Hello"`, but `"$Hello World"` stays `"$Hello World"`.
 
+Loading translation files from inside BSA file is possible. Languages the game supports are CZECH, ENGLISH, FRENCH, GERMAN, ITALIAN, POLISH, RUSSIAN and SPANISH (and probably Japanese as well?).
+
 #### Example
 
 If your mod is named `MyMod.esp`, localize your page names by adding
