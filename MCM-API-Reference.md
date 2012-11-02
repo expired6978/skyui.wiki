@@ -354,7 +354,7 @@ The option ID.
 
 ***
 
-#### <a id="AddSliderOption"></a> `int AddSliderOption(string text, float value, string formatString = "", int flags = 0)`
+#### <a id="AddSliderOption"></a> `int AddSliderOption(string text, float value, string formatString = "{0}", int flags = 0)`
 Adds an option that opens a slider dialog when selected.  
 
 ##### Parameters:
@@ -477,7 +477,7 @@ Has to be called manually after [LoadCustomContent](#LoadCustomContent) was used
 
 ***
 
-#### <a id="SetSliderOptionValue"></a> `SetSliderOptionValue(int option, float value, string formatString = "", bool noUpdate = false)`
+#### <a id="SetSliderOptionValue"></a> `SetSliderOptionValue(int option, float value, string formatString = "{0}", bool noUpdate = false)`
 
 ##### Parameters:
 * option - The option ID.
