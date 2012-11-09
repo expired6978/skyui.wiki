@@ -20,7 +20,7 @@ Consequently, to create a new config menu for your mod, you have to
 
 Each config menu has to run some maintenance code when the game is reload. Setting up the quest to receive reload events has to be done manually:
 * Select the _Quest Aliases_ tab and add a new reference alias. Name it `PayerAlias`.
-* For _Fill Type_, select the player reference (_Specific Reference_, _Cell_ `any`, _Ref_ `PlayerRef`).
+* For _Fill Type_, select the player reference (Specific Reference, Cell `any`, Ref `PlayerRef`).
 * In the _Scripts_ list, add `SKI_PlayerLoadGameAlias`.
 
 [This screenshot](http://i.imgur.com/2LHw0.png) shows what the basic setup it looks like in the end.
