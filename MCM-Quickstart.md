@@ -19,9 +19,11 @@ Consequently, to create a new config menu for your mod, you have to
 * create a new quest and attach your script to it.
 
 Each config menu has to run some maintenance code when the game is reload. Setting up the quest to receive reload events has to be done manually:
-* Select the Quest Aliases tab and add a new reference alias. Name it `PayerAlias`.
-* For `Fill Type`, select the player reference (Specific Reference - Cell `any`, Ref `PlayerRef`).
-* In the `Scripts` list, add `SKI_PlayerLoadGameAlias`. [This screenshot](http://i.imgur.com/2LHw0.png) shows what it looks like in the end.
+* Select the _Quest Aliases_ tab and add a new reference alias. Name it `PayerAlias`.
+* For _Fill Type_, select the player reference (_Specific Reference_, _Cell_ `any`, _Ref_ `PlayerRef`).
+* In the _Scripts_ list, add `SKI_PlayerLoadGameAlias`.
+
+[This screenshot](http://i.imgur.com/2LHw0.png) shows what the basic setup it looks like in the end.
 
 The first thing you'll want to customize for you new config menu is the name that will be displayed in the control panel. You do this by setting the `ModName` property of your attached script in the Creation Kit property editor.
 You might also notice the `Pages` property while doing that - it can be ignored for now.
