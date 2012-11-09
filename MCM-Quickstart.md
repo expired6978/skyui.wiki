@@ -18,17 +18,17 @@ Consequently, to create a new config menu for your mod, you have to
 
 * create a new quest and attach your script to it.
 
-Each config menu has to run some maintenance code when the game is reload. Setting up the quest to receive reload events has to be done manually:
+The first thing you'll want to customize for you new config menu is the name that will be displayed in the control panel. You do this by setting the `ModName` property of your attached script in the Creation Kit property editor.
+You might also notice the `Pages` property while doing that - it can be ignored for now.
+
+That's all it takes to make your menu show up in the control panel. It doesn't have any content and just shows an empty panel, but we are going to change that in the following sections.
+
+Before that, however, there's still one thing left to do. Each config menu has to run some maintenance code when the game is reload. This requires some manual setup:
 * Select the _Quest Aliases_ tab and add a new reference alias. Name it `PayerAlias`.
 * For _Fill Type_, select the player reference (Specific Reference, Cell `any`, Ref `PlayerRef`).
 * In the _Scripts_ list, add `SKI_PlayerLoadGameAlias`.
 
-[This screenshot](http://i.imgur.com/2LHw0.png) shows what the basic setup it looks like in the end.
-
-The first thing you'll want to customize for you new config menu is the name that will be displayed in the control panel. You do this by setting the `ModName` property of your attached script in the Creation Kit property editor.
-You might also notice the `Pages` property while doing that - it can be ignored for now.
-
-That's all it takes to make your menu show up in the control panel. It doesn't have any content and just shows an empty panel, but we are going to change that in the next sections.
+[This screenshot](http://i.imgur.com/2LHw0.png) shows what the reload alias setup it looks like in the end.
 
 ## Customizing your Config Menu
 As you may recall, the config menu script you created extends `SKI_ConfigBase`. `SKI_ConfigBase` provides several events that are executed when the user interacts with the config menu.
