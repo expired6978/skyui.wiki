@@ -23,7 +23,7 @@ You might also notice the `Pages` property while doing that - it can be ignored 
 
 That's all it takes to make your menu show up in the control panel. It doesn't have any content and just shows an empty panel, but we are going to change that in the following sections.
 
-Before that, however, there's still one thing left to do. Each config menu has to run some maintenance code when the game is reload. This has to be set up manually:
+Before that, however, there's still one thing left to do. Each config menu has to run some maintenance code when the game is reloaded. This has to be set up manually:
 * Select the _Quest Aliases_ tab and add a new reference alias. Name it `PayerAlias`.
 * For _Fill Type_, select the player reference (Specific Reference, Cell `any`, Ref `PlayerRef`).
 * In the _Scripts_ list, add `SKI_PlayerLoadGameAlias`.
