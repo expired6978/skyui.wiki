@@ -1,3 +1,15 @@
+##Widget Framework
+#### Version 1.0
+###Meter Widget
+* Attach `SKI_MeterWidget` to a quest (MyMeterInstance, for instance), set initial properties
+* Add `SKI_MeterWidget property MyMeter auto` to whatever script will be controling the meter,
+* Fill the MyMeter property with MyMeterInstance.
+* All properties of SKI_MeterWidget can be modified at runtime and update accordingly.
+
+To update the meter's percent, call `myMeter.Percent = percent as float`.
+
+
+##MCM Demo
 ### Version 1.0
 
 ##Software
