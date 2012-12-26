@@ -18,9 +18,9 @@ If your config menu contains a lot of options, you might want to consider diving
 For this purpose config menus support multiple pages. Setting them up is straightforward.
 
 #### Page names
-Define your page names by setting the `Pages` property of your config menu. You can either do that in the Creation Kit property editor, just like you set `ModName`, or you can do it in the `OnConfignInit` of your script. An example for the scripted variant:
+Define your page names by setting the `Pages` property of your config menu. You can either do that in the Creation Kit property editor, just like you set `ModName`, or you can do it in the `OnConfigInit` event of your script. An example for the scripted variant:
 ```
-event OnConfignInit()
+event OnConfigInit()
 	Pages = new string[2]
 	Pages[0] = "Page 1"
 	Pages[1] = "Page 2"
