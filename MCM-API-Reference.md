@@ -85,7 +85,7 @@ Use this to get the active page name in events that aren't passed the page name 
 
 ## Events
 #### <a id="OnConfigInit"></a> `OnConfigInit()`
-Called when this config menu is initialized.
+Called when the config menu is initialized.
 
 ***
 
