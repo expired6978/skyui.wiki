@@ -80,7 +80,7 @@ $Hello	Hello
 ```
 `"$Hello"` results in `"Hello"`, but `"$Hello World"` stays `"$Hello World"`.
 
-Loading translation files from inside BSA file is possible. Languages the game supports are CZECH, ENGLISH, FRENCH, GERMAN, ITALIAN, POLISH, RUSSIAN and SPANISH (and probably Japanese as well?).
+Loading translation files from inside BSA file is possible. Languages the game supports are CZECH, ENGLISH, FRENCH, GERMAN, ITALIAN, POLISH, RUSSIAN, SPANISH and JAPANESE. Only the file that matches your current language is loaded; there is no fallback to ENGLISH as default.
 
 #### Example
 
