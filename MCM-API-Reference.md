@@ -10,6 +10,7 @@
 #### Events
 
 ######
+* [OnConfigInit](#OnConfigInit)
 * [OnConfigRegister](#OnConfigRegister)
 * [OnConfigOpen](#OnConfigOpen)
 * [OnConfigClose](#OnConfigClose)
@@ -83,6 +84,11 @@ Holds the name of the page that's currently active. _Read only_.
 Use this to get the active page name in events that aren't passed the page name as an argument.
 
 ## Events
+#### <a id="OnConfigInit"></a> `OnConfigInit()`
+Called when this config menu is initialized.
+
+***
+
 #### <a id="OnConfigRegister"></a> `OnConfigRegister()`
 Called when the config menu registered successfully.
 
