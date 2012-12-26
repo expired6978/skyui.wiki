@@ -9,7 +9,8 @@ Please download and install the SDK that matches the SkyUI version you're using 
 
 To install, extract the archive to your Data folder.
 
-**Make sure to remove any outdated SDK files before upgrading to a newer SkyUI version!** Otherwise the loose script files will take priority over the newer scripts in the SkyUI BSA.
+**Make sure to remove any outdated SDK files before upgrading to a newer SkyUI version!** 
+Otherwise the loose script files will take priority over the newer scripts in the SkyUI BSA.
 ### Mod Configuration Menu Documentation
 * [Quickstart](wiki/MCM-Quickstart)
 * [Option Types](wiki/MCM-Option-Types)
