@@ -7,9 +7,8 @@ To compile or use SkyUI-based scripts, you'll need additional files that are not
 Please download and install the SDK that matches the SkyUI version you're using it with.
 * [SkyUI SDK 3.0-beta1](https://docs.google.com/open?id=0B4iEH8ar3jtxZW1BTXIxZnRNMlU) (26th December 2012)
 
-To install, extract the archive to your Data folder. _Make sure to remove any outdated SDK files when upgrading to a newer SkyUI version!_
-
-
+To install, extract the archive to your Data folder.
+####Make sure to remove any outdated SDK files when upgrading to a newer SkyUI version!####
 ### Mod Configuration Menu Documentation
 * [Quickstart](wiki/MCM-Quickstart)
 * [Option Types](wiki/MCM-Option-Types)
