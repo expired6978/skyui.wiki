@@ -1,8 +1,7 @@
-People interested in advanced features shouldn't need guides. Just look at the [API Reference](MCM-API-Reference) and put 2+2 together!
+This guide covers several topics that were not yet covered in the [Quickstart guide](MCM-Quickstart).
+For details on the referenced functions, see the [API Reference](MCM-API-Reference).
 
-(Translation: This guide will be finished later.)
-
-These are all available option types:
+Contents:
 * [Script Initialization](#ScriptInit)
 * [Pages](#Pages)
 * [Options](#Options)
