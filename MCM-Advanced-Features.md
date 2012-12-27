@@ -1,7 +1,6 @@
-This guide covers several topics that were not yet covered in the [Quickstart guide](MCM-Quickstart).
+This guide covers several topics that were not yet covered in the [Quickstart guide](MCM-Quickstart).  
 For details on the referenced functions, see the [API Reference](MCM-API-Reference).
 
-Contents:
 * [Script Initialization](#ScriptInit)
 * [Pages](#Pages)
 * [Options](#Options)
@@ -212,3 +211,11 @@ Pages[0] = "$General"
 Pages[1] = "$Advanced"
 Pages[2] = "$Help"
 ```
+
+## <a id="Keymap"></a> Key Conflict Management
+
+TODO
+
+## <a id="Versioning"></a> Script Versioning
+
+TODO
