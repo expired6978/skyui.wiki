@@ -105,10 +105,9 @@ Be aware that this makes moving around options between several pages, or renamin
 
 ## Options
 
-While the basics about options have already been covered, there are two more topics that have been left out so far.
+While the basics about options have already been covered, there are two more topics that have been left out so far: Option flags and grouped updating.
 
 #### Option flags
-
 All `Add*Option` functions have an optional `flags` parameter. It can be used to enable certain behavior for the option. Accepted flags are
 * `OPTION_FLAG_NONE`, to clear the flags;
 * `OPTION_FLAG_DISABLED`, to grey out and disable the option.
@@ -126,8 +125,15 @@ AddToggleOption("Toggle this", myToggleValue, flags)
 To change the flags later in combination with `Set*OptionValue` functions, use `SetOptionFlags(optionID, flags)`.
 
 #### Grouped updating
+If you use the `Set*OptionValue` functions to change several options at once, Papyrus may slightly delay function execution at any point in the script. This results in asynchronous updating of the option display.
 
-
+To prevent this, `Set*OptionValue` and `SetOptionFlags` support an optional `noUpdate` parameter. Example:
+```
+SetTextOptionValue(oid1, "Value1", false) ; Don't redraw the list yet
+SetTextOptionValue(oid2, "Value2", false) ; ...
+SetTextOptionValue(oid3, "Value3", false) ; ...
+SetTextOptionValue(oid4, "Value4")        ; Refresh now
+```
 
 ## Localization
 
