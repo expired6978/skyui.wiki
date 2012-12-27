@@ -135,6 +135,26 @@ SetTextOptionValue(oid3, "Value3", true) ; ...
 SetTextOptionValue(oid4, "Value4")       ; Refresh now
 ```
 
+## Custom Content
+
+It's possible to load content from an external file into the option list area. The original option list will be hidden when that happens.
+
+Supported source file formats are SWF for Flash movies and DDS for images. PNG and some other image formats may work as well, but they will most likely be imported in bad quality.
+
+```
+event OnPageReset(string a_page)
+
+	; Load custom .swf for animated logo that's displayed when no page is selected yet.
+	if (a_page == "")
+		LoadCustomContent("skyui/skyui_splash.swf") ; Path relative to Data/Interface
+		return
+	else
+		UnloadCustomContent()
+	endIf
+
+	; ... rest of the OnPageReset
+```
+
 ## Localization
 
 To support for multiple languages in your config menu, you can utilize the UI localization capabilities provided by SKSE. This section will explain how this works exactly.
