@@ -48,7 +48,7 @@ The reason you should avoid `OnInit()` is that config menus should be designed s
 #### OnGameReload()
 There are certain settings you might want to apply after each game reload, for example scripted INI changes or other modifications that persist in memory.
 
-To do this, you can extend `OnGameReload()` of SKI_ConfigBase. Be aware that this is not part of the base API, so you'll be responsible for calling `parent.OnGameReload()`! Not doing that will break the menu.
+To do this, extend `OnGameReload()` of SKI_ConfigBase. Be aware that this is not part of the base API, so you'll be responsible for calling `parent.OnGameReload()`. Not doing that will break the menu.
 
 ```
 event OnGameReload()
