@@ -11,6 +11,40 @@ Topics to cover:
 * Loading/unloading custom content
 * Localization
 
+## Script Initialization
+
+Normally, when working with arrays or other variables that cannot be initialized immediately at the point of declaration, you have to put initialization code in `OnInit()`.
+
+For your config menu, however, you should rather use the `OnConfigInit()` we provide and avoid `OnInit()`.
+If that's not possible and you have to use `OnInit()` for some reason, at least make sure to call `parent.OnInit()` the original event handler of SKI_ConfigBase is not skipped.
+
+```
+string[] myArray
+
+; WRONG
+event OnInit()
+	myArray= new myArray[5]
+	; ...
+endEvent
+
+; Meh... avoid using OnInit()
+event OnInit()
+	parent.OnInit()
+	myArray= new myArray[5]
+	; ...
+endEvent
+
+; OK
+event OnConfigInit()
+	myArray= new myArray[5]
+	; ...
+endEvent
+```
+
+The reason you should avoid `OnInit()` is that config menus should be designed so that MCM (which is part of SkyUI) can be removed at any time and added again later. If that happens, the variables of your script will be reset, BUT `OnInit()` won't be called again. This may leave some of variables uninitialized. `OnConfigInit()` doesn't have this problem.
+
+#### OnGameReload()
+
 ## Pages
 
 If your config menu contains a lot of options, you might want to consider diving them into several categories. Or, even if all options would fit into a single page, it might still be a good idea to separate general from advanced settings.
