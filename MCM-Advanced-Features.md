@@ -2,16 +2,16 @@ People interested in advanced features shouldn't need guides. Just look at the [
 
 (Translation: This guide will be finished later.)
 
-Topics to cover:
-* Pages
-* Option flags
-* Grouped updating (may not be necessary anymore after next skse update because UI functions should execute instantly)
-* Keymap conflict management
-* Script versioning
-* Loading/unloading custom content
-* Localization
+These are all available option types:
+* [Script Initialization](#ScriptInit)
+* [Pages](#Pages)
+* [Options](#Options)
+* [Custom Content](#CustomContent)
+* [Localization](#Localization)
+* [Key Conflict Management](#Keymap)
+* [Script Versioning](#Versioning)
 
-## Script Initialization
+## <a id="ScriptInit"></a> Script Initialization
 
 #### OnConfigInit
 
@@ -58,7 +58,7 @@ event OnGameReload()
 endEvent
 ```
 
-## Pages
+## <a id="Pages"></a> Pages
 
 If your config menu contains a lot of options, you might want to consider diving them into several categories. Or, even if all options would fit into a single page, it might still be a good idea to separate general from advanced settings.
 
@@ -103,7 +103,7 @@ endIf
 ```
 Be aware that this makes moving around options between several pages, or renaming pages, slightly more tedious, since you have to change more than just `OnPageReset` when doing so.
 
-## Options
+## <a id="Options"></a> Options
 
 While the basics about options have already been covered, there are two more topics that have been left out so far: Option flags and grouped updating.
 
@@ -135,7 +135,7 @@ SetTextOptionValue(oid3, "Value3", true) ; ...
 SetTextOptionValue(oid4, "Value4")       ; Refresh now
 ```
 
-## Custom Content
+## <a id="CustomContent"></a> Custom Content
 
 It's possible to load content from an external file into the option list area. The original option list will be hidden when that happens.
 
@@ -165,7 +165,7 @@ X offset = 376 - (imageWidth / 2) = 376 - 128 = 258
 Y offset = 223 - (imageHeight / 2) = 223 - 128 = 95
 ```
 
-## Localization
+## <a id="Localization"></a> Localization
 
 To support for multiple languages in your config menu, you can utilize the UI localization capabilities provided by SKSE. This section will explain how this works exactly.
 
