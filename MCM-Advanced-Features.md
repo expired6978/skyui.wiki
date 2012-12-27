@@ -13,12 +13,12 @@ Topics to cover:
 
 ## Script Initialization
 
-#### OnConfigInit()
+#### OnConfigInit
 
-Normally, when working with arrays or other variables that cannot be initialized immediately at the point of declaration, you have to put initialization code in `OnInit()`.
+Normally, when working with arrays or other variables that cannot be initialized immediately at the point of declaration, you have to put initialization code in `OnInit`.
 
-For your config menu, however, you should rather use the `OnConfigInit()` we provide and avoid `OnInit()`.
-If that's not possible and you have to use `OnInit()` for some reason, at least make sure to call `parent.OnInit()` the original event handler of SKI_ConfigBase is not skipped.
+For your config menu, however, you should rather use the `OnConfigInit` event we provide and avoid `OnInit`.
+If that's not possible and you have to use `OnInit` for some reason, make sure to call `parent.OnInit()` the original event handler of SKI_ConfigBase is not skipped.
 
 ```
 string[] myArray
@@ -45,10 +45,10 @@ endEvent
 
 The reason you should avoid `OnInit()` is that config menus should be designed so that MCM (which is part of SkyUI) can be removed at any time and added again later. If that happens, the variables of your script will be reset, BUT `OnInit()` won't be called again. This may leave some of variables uninitialized. `OnConfigInit()` doesn't have this problem.
 
-#### OnGameReload()
+#### OnGameReload
 There are certain settings you might want to apply after each game reload, for example scripted INI changes or other modifications that persist in memory.
 
-To do this, extend `OnGameReload()` of SKI_ConfigBase. Be aware that this is not part of the base API, so you'll be responsible for calling `parent.OnGameReload()`. Not doing that will break the menu.
+To do this, extend `OnGameReload` of SKI_ConfigBase. Be aware that this is not part of the base API, so you'll be responsible for calling `parent.OnGameReload()`. Not doing that will break the menu.
 
 ```
 event OnGameReload()
