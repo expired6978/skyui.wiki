@@ -141,18 +141,28 @@ It's possible to load content from an external file into the option list area. T
 
 Supported source file formats are SWF for Flash movies and DDS for images. PNG and some other image formats may work as well, but they will most likely be imported in bad quality.
 
+Here's a practical example used in SkyUI to display the animated logo:
 ```
 event OnPageReset(string a_page)
 
 	; Load custom .swf for animated logo that's displayed when no page is selected yet.
 	if (a_page == "")
-		LoadCustomContent("skyui/skyui_splash.swf") ; Path relative to Data/Interface
+		LoadCustomContent("skyui/skyui_splash.swf")
 		return
 	else
 		UnloadCustomContent()
 	endIf
 
-	; ... rest of the OnPageReset
+	; ... rest of OnPageReset
+```
+The path of the loaded file is relative to _Data/Interface/_.
+
+Note that you have to call `UnloadCustomContent()` manually, to remove the custom content and show the original option list again. This isn't done automatically so custom content can stay active across several pages.
+
+`LoadCustomContent` supports two optional parameters for X and Y position offset. (0,0) is the top left corner of the option list area. The dimensions of this area are 770x446, the horizontal center point is at (376,223), which is not exactly at half of the width because the right side holds the scroll bar. To calculate the offsets for a 256x256 image, have a look at this example:
+```
+X offset = 376 - (imageWidth / 2) = 376 - 128 = 258
+Y offset = 223 - (imageHeight / 2) = 223 - 128 = 95
 ```
 
 ## Localization
