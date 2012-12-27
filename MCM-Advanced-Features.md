@@ -17,8 +17,8 @@ Topics to cover:
 
 Normally, when working with arrays or other variables that cannot be initialized immediately at the point of declaration, you have to put initialization code in `OnInit()`.
 
-For your config menu, however, you should rather use the `OnConfigInit()` we provide and avoid `OnInit()`.
-If that's not possible and you have to use `OnInit()` for some reason, at least make sure to call `parent.OnInit()` the original event handler of SKI_ConfigBase is not skipped.
+For your config menu, however, you should rather use the `OnConfigInit` we provide and avoid `OnInit`.
+If that's not possible and you have to use `OnInit` for some reason, at least make sure to call `parent.OnInit()` the original event handler of SKI_ConfigBase is not skipped.
 
 ```
 string[] myArray
