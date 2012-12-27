@@ -129,10 +129,10 @@ If you use the `Set*OptionValue` functions to change several options at once, Pa
 
 To prevent this, `Set*OptionValue` and `SetOptionFlags` support an optional `noUpdate` parameter. Example:
 ```
-SetTextOptionValue(oid1, "Value1", false) ; Don't redraw the list yet
-SetTextOptionValue(oid2, "Value2", false) ; ...
-SetTextOptionValue(oid3, "Value3", false) ; ...
-SetTextOptionValue(oid4, "Value4")        ; Refresh now
+SetTextOptionValue(oid1, "Value1", true) ; Don't redraw the list yet
+SetTextOptionValue(oid2, "Value2", true) ; ...
+SetTextOptionValue(oid3, "Value3", true) ; ...
+SetTextOptionValue(oid4, "Value4")       ; Refresh now
 ```
 
 ## Localization
