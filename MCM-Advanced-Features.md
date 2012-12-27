@@ -103,6 +103,32 @@ endIf
 ```
 Be aware that this makes moving around options between several pages, or renaming pages, slightly more tedious, since you have to change more than just `OnPageReset` when doing so.
 
+## Options
+
+While the basics about options have already been covered, there are two more topics that have been left out so far.
+
+#### Option flags
+
+All `Add*Option` functions have an optional `flags` parameter. It can be used to enable certain behavior for the option. Accepted flags are
+* `OPTION_FLAG_NONE`, to clear the flags;
+* `OPTION_FLAG_DISABLED`, to grey out and disable the option.
+
+```
+int flags
+if (isMyOptionDisabled)
+	flags = OPTION_FLAG_DISABLED
+else
+	flags = OPTION_FLAG_NONE
+endIf
+AddToggleOption("Toggle this", myToggleValue, flags)
+```
+
+To change the flags later in combination with `Set*OptionValue` functions, use `SetOptionFlags(optionID, flags)`.
+
+#### Grouped updating
+
+
+
 ## Localization
 
 To support for multiple languages in your config menu, you can utilize the UI localization capabilities provided by SKSE. This section will explain how this works exactly.
