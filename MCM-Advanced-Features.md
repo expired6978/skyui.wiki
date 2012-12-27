@@ -13,6 +13,8 @@ Topics to cover:
 
 ## Script Initialization
 
+#### OnConfigInit()
+
 Normally, when working with arrays or other variables that cannot be initialized immediately at the point of declaration, you have to put initialization code in `OnInit()`.
 
 For your config menu, however, you should rather use the `OnConfigInit()` we provide and avoid `OnInit()`.
