@@ -46,6 +46,17 @@ endEvent
 The reason you should avoid `OnInit()` is that config menus should be designed so that MCM (which is part of SkyUI) can be removed at any time and added again later. If that happens, the variables of your script will be reset, BUT `OnInit()` won't be called again. This may leave some of variables uninitialized. `OnConfigInit()` doesn't have this problem.
 
 #### OnGameReload()
+There are certain settings you might want to apply after each game reload, for example scripted INI changes or other modifications that persist in memory.
+
+To do this, you can extend `OnGameReload()` of SKI_ConfigBase. Be aware that this is not part of the base API, so you'll be responsible for calling `parent.OnGameReload()`! Not doing that will break the menu.
+
+```
+event OnGameReload()
+	parent.OnGameReload() ; Don't forget to call the parent!
+	
+	Utility.SetINIFloat("someSetting", someValue)
+endEvent
+```
 
 ## Pages
 
