@@ -4,7 +4,7 @@ Full example covering most features.
 * [ExampleConfigMenu.psc](https://github.com/schlangster/skyui/blob/master/dist/Examples/ExampleConfigMenu.psc)
 
 #### Config Menu Template
-A blank template so you don't have to start from scratch.
+A blank template script so you don't have to start from scratch.
 * [ConfigMenuTemplate.psc](https://github.com/schlangster/skyui/blob/master/dist/Examples/ConfigMenuTemplate.psc)
 
 #### SkyUI Config Menu Script
