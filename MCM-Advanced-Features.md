@@ -409,3 +409,4 @@ event OnVersionUpdate(int a_version)
 	endIf
 endEvent
 ```
+Note that this is just one way of handling updates. You can always use own preferred method.
