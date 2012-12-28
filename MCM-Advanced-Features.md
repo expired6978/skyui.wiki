@@ -227,7 +227,7 @@ event OnOptionKeyMapChange(int option, int keyCode, string conflictControl, stri
 		if (conflictControl != "")
 			string msg
 			if (conflictName != "")
-				msg = "This key is already mapped to:\n'" + conflictControl + "'\n(" + conflictName + ")\n\nAre you sure you want to continue?"
+				msg = "This key is already mapped to:\n"" + conflictControl + ""\n(" + conflictName + ")\n\nAre you sure you want to continue?"
 			else
 				msg = "This key is already mapped to:\n'" + conflictControl + "'\n\nAre you sure you want to continue?"
 			endIf
