@@ -218,4 +218,6 @@ TODO
 
 ## <a id="Versioning"></a> Script Versioning
 
-TODO
+As soon as you released the first version of a config menu, you'll have to account for people upgrading to a newer version from an older save.
+
+To understand why this can be a problem, have a look at [this article in the Creation Kit Wiki](http://www.creationkit.com/Save_File_Notes_(Papyrus))
