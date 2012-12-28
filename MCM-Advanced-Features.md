@@ -336,3 +336,34 @@ event OnVersionUpdate(int a_version)
 	endIf
 endEvent
 ```
+An alternative version 3 that just runs `OnConfigInit` again when updating:
+```
+; SCRIPT VERSION
+int function GetVersion()
+	return 3
+endFunction
+
+; PRIVATE VARIABLES
+; -- Version 3 --
+int      myVar = 0
+string[] myArray
+
+; INITIALIZATION
+event OnConfigInit()
+	Pages = new string[4]
+	Pages[0] = "Page 1"
+	Pages[1] = "Page 2"
+	Pages[2] = "Page 3"
+	Pages[3] = "Page 4"
+
+	myVar = Utility.RandomInt(0,100)
+	myArray = new string[128]
+endEvent
+
+event OnVersionUpdate(int a_version)
+	if (a_version > 1)
+		Debug.Trace(self + ": Updating script to version " + a_version)
+		OnConfigInit()
+	endIf
+endEvent
+```
