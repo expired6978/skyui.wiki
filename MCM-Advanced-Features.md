@@ -233,8 +233,6 @@ The 'clean save' method is tempting, because it doesn't require any action from 
 
 One scenario where 'clean saves' may still be used is for alpha/beta testing for a smaller group of users who are supposed to know what they're doing, though even there it's advised to instruct them to keep a save around that is actually clean (i.e. has never seen used with your mod before).
 
-Still, tl;dr is: don't do it.
-
 #### New config menu quest
 The second method would be deleting your old config menu quest and creating a new one. This is recommended if you're doing major changes to the script and an incremental update would not be feasible. The downside is that all previous settings are reset to their default values.
 
@@ -250,4 +248,91 @@ More things to consider:
 * If you change default values of variables that have already been initialized, they'll keep their old value. You can't, for example, add new pages by just changing the original property value.
 * OnConfigInit (or OnInit) will not be executed again.
 
-To work around these issues, we already provide an infrastructure for script versioning as part of the ConfigMenu API.
+To work around these issues, we already provide an infrastructure for script versioning as part of the ConfigMenu API. For using it, first implement `GetVersion()` to return the current revision of your script. Don't use a variable to hold the version but return a literal number. The default implementation returns 1:
+```
+; SCRIPT VERSION
+int function GetVersion()
+	return 1 ; Default version
+endFunction
+```
+Each script keeps track of an internal version and detects when it's different from the return value of `GetVersion()`. If that's the case, the `OnVersionUpdate` event is triggered. The following example will illustrate things further.
+
+#### Example
+
+Version 1 is just a regular script. `GetVersion()` and `OnVersionUpdate` can be omitted and left at their default value.
+```
+; INITIALIZATION
+event OnConfigInit()
+	Pages = new string[2]
+	Pages[0] = "Page 1"
+	Pages[1] = "Page 2"
+endEvent
+```
+
+Version 2 now adds two more pages.
+```
+; SCRIPT VERSION
+int function GetVersion()
+	return 2
+endFunction
+
+; INITIALIZATION
+event OnConfigInit()
+	Pages = new string[2]
+	Pages[0] = "Page 1"
+	Pages[1] = "Page 2"
+endEvent
+
+event OnVersionUpdate(int a_version)
+	; a_version is the new version, CurrentVersion is the old version
+	if (a_version >= 2 && CurrentVersion < 2)
+		Debug.Trace(self + ": Updating script to version 2")
+		Pages = new string[4]
+		Pages[0] = "Page 1"
+		Pages[1] = "Page 2"
+		Pages[2] = "Page 3"
+		Pages[3] = "Page 4"
+	endIf
+endEvent
+```
+If this script is run on a save for the first time, it'll execute `OnConfigInit`, then instantly `OnVersionUpdate` to version 2. If it's run on a save that already used the first version, only `OnVersionUpdate` will be executed.
+
+Version 3 adds a couple of variables that have to be initialized.
+```
+; SCRIPT VERSION
+int function GetVersion()
+	return 3
+endFunction
+
+; PRIVATE VARIABLES
+; -- Version 3 --
+int      myVar = 0
+string[] myArray
+
+; INITIALIZATION
+event OnConfigInit()
+	Pages = new string[2]
+	Pages[0] = "Page 1"
+	Pages[1] = "Page 2"
+endEvent
+
+event OnVersionUpdate(int a_version)
+	; a_version is the new version, CurrentVersion is the old version
+	if (a_version >= 2 && CurrentVersion < 2)
+		Debug.Trace(self + ": Updating script to version 2")
+		Pages = new string[4]
+		Pages[0] = "Page 1"
+		Pages[1] = "Page 2"
+		Pages[2] = "Page 3"
+		Pages[3] = "Page 4"
+	endIf
+
+	; a_version is the new version, CurrentVersion is the old version
+	if (a_version >= 3 && CurrentVersion < 3)
+		Debug.Trace(self + ": Updating script to version 3")
+		myVar = Utility.RandomInt(0,100)
+		myArray = new string[128]
+		; ...
+	endIf
+endEvent
+```
