@@ -224,4 +224,4 @@ Where you can go from here:
 * To learn how to use the other option types we didn't cover yet, check out the [Option Type Reference](MCM-Option-Types).
 * The [Advanced Features Guide](MCM-Advanced-Features) explains - you guessed it - the more advanced features.
 * For a complete listing of all available events and functions, have a look at the [API Reference](MCM-API-Reference).
-* Have a look at our examples.
+* Have a look at the [examples](MCM-Examples).
