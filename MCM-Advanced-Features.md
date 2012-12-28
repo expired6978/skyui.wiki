@@ -218,6 +218,36 @@ TODO
 
 ## <a id="Versioning"></a> Script Versioning
 
-As soon as you released the first version of a config menu, you'll have to account for people upgrading to a newer version from an older save.
+As soon as you released the first version of a config menu, you'll have to account for people upgrading to a newer version from an older save. To understand why it can be a problem, have a look at [this article](http://www.creationkit.com/Save_File_Notes_(Papyrus\)).
 
-To understand why this can be a problem, have a look at [this article in the Creation Kit Wiki](http://www.creationkit.com/Save_File_Notes_(Papyrus))
+There are several ways you could handle this:
+* Force users of your mod to make a 'clean save' after each new version.
+* Delete the old config menu quest and create a new one.
+* Incrementally upgrade your existing config menu quest at runtime.
+
+#### Clean saves
+The 'clean save' method is tempting, because it doesn't require any action from you as the mod author. But it comes with several major drawbacks:
+* If users don't follow instructions (it happens), you'll end up with undefined behavior. Usually, this means that things break.
+* You'll lose any progress associated with your mod.
+* There have been reported issues where 'clean save' actually results in 'broken save'. Officially, removing mods at runtime is not supported, so there may be all kinds issues.
+
+One scenario where 'clean saves' may still be used is for alpha/beta testing for a smaller group of users who are supposed to know what they're doing, though even there it's advised to instruct them to keep a save around that is actually clean (i.e. has never seen used with your mod before).
+
+Still, tl;dr is: don't do it.
+
+#### New config menu quest
+The second method would be deleting your old config menu quest and creating a new one. This is recommended if you're doing major changes to the script and an incremental update would not be feasible. The downside is that all previous settings are reset to their default values.
+
+#### Incremental upgrading
+Based on [the article](http://www.creationkit.com/Save_File_Notes_(Papyrus\)) that was already linked earlier in this section, when making changes to a script that has already been deployed in a release, we can define a few rules:
+* It's save to change functions and event handlers.
+* Don't remove or rename variables or properties; only add new things.
+* Once you referenced a custom type (a custom script), removing this type will break your script, even if you removed all references to the former.
+
+If there are fundamental problems with these rules when you want to update the script, consider using the previous approach of replacing the old quest by a new one.
+
+More things to consider:
+* If you change default values of variables that have already been initialized, they'll keep their old value. You can't, for example, add new pages by just changing the original property value.
+* OnConfigInit (or OnInit) will not be executed again.
+
+To work around these issues, we already provide an infrastructure for script versioning as part of the ConfigMenu API.
