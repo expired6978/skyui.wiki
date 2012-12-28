@@ -229,7 +229,7 @@ There are several ways you could handle this:
 The 'clean save' method is tempting, because it doesn't require any action from you as the mod author. But it comes with several major drawbacks:
 * If users don't follow instructions (it happens), you'll end up with undefined behavior. Usually, this means that things break.
 * You'll lose any progress associated with your mod.
-* There have been reported issues where 'clean save' actually results in 'broken save'. Officially, removing mods at runtime is not supported, so there may be all kinds issues.
+* There have been reported issues where 'clean save' actually results in 'broken save'. Officially, removing mods at runtime is not supported, so there may be all kinds of issues.
 
 One scenario where 'clean saves' may still be used is for alpha/beta testing for a smaller group of users who are supposed to know what they're doing, though even there it's advised to instruct them to keep a save around that is actually clean (i.e. has never seen used with your mod before).
 
