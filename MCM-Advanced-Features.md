@@ -214,7 +214,47 @@ Pages[2] = "$Help"
 
 ## <a id="Keymap"></a> Key Conflict Management
 
-TODO
+When using the KeyMap option type to map buttons to custom controls, conflicts may arise because these buttons are already in use. `OnOptionKeyMapChange` reports these conflicts, so you can react accordingly. The `conflictControl` string parameter contains the name of the conflicting control, or `""` of there was no conflict. `conflictName` is the name of the mod that owns the control, or `""` if it's a part of the regular game.
+
+#### Reacting to conflicts
+In some cases, for example when defining a control that is only used in a certain context, you may choose to ignore any conflicts.
+
+For regular game-play controls, it should be a good idea to display a confirmation dialog.
+```
+event OnOptionKeyMapChange(int option, int keyCode, string conflictControl, string conflictName)
+	if (option == myKeymapOID)
+		bool continue = true
+		if (conflictControl != "")
+			string msg
+			if (conflictName != "")
+				msg = "This key is already mapped to:\n'" + conflictControl + "'\n(" + conflictName + ")\n\nAre you sure you want to continue?"
+			else
+				msg = "This key is already mapped to:\n'" + conflictControl + "'\n\nAre you sure you want to continue?"
+			endIf
+
+			continue = ShowMessage(msg, true, "$Yes", "$No")
+		endIf
+
+		if (continue)
+			myKey = keyCode
+			SetKeymapOptionValue(_option, keyCode)
+		endIf
+	endIf
+endEvent
+```
+#### Reporting conflicts
+The mechanism for conflict detection described just now relies on mods reporting their used keys via `GetCustomControl`. Otherwise, only conflicts with standard controls can be detected.
+
+Implementing `GetCustomControl` is easy, just check the passed `keyCode` against all keys you are using and - if matched - return a descriptive name of the control it's assigned to. Otherwise, return `""`. Example:
+```
+string function GetCustomControl(int keyCode)
+	if (keyCode == myKey)
+		return "Turn 180 degrees"
+	else
+		return ""
+	endIf
+endFunction
+```
 
 ## <a id="Versioning"></a> Script Versioning
 
@@ -223,7 +263,7 @@ As soon as you released the first version of a config menu, you'll have to accou
 There are several ways you could handle this:
 * Force users of your mod to make a 'clean save' after each new version.
 * Delete the old config menu quest and create a new one.
-* Incrementally upgrade your existing config menu quest at runtime.
+* Incrementally upgrade your existing config menu quest at run-time.
 
 #### Clean saves
 The 'clean save' method is tempting, because it doesn't require any action from you as the mod author. But it comes with several major drawbacks:
@@ -233,11 +273,11 @@ The 'clean save' method is tempting, because it doesn't require any action from 
 
 One scenario where 'clean saves' may still be used is for alpha/beta testing for a smaller group of users who are supposed to know what they're doing, though even there it's advised to instruct them to keep a save around that is actually clean (i.e. has never seen used with your mod before).
 
-#### New config menu quest
+#### Config menu quest replacement
 The second method would be deleting your old config menu quest and creating a new one. This is recommended if you're doing major changes to the script and an incremental update would not be feasible. The downside is that all previous settings are reset to their default values.
 
 #### Incremental upgrading
-Based on [the article](http://www.creationkit.com/Save_File_Notes_(Papyrus\)) that was already linked earlier in this section, when making changes to a script that has already been deployed in a release, we can define a few rules:
+Based on [the article](http://www.creationkit.com/Save_File_Notes_(Papyrus\)) that was linked earlier in this section, when making changes to a script that has already been deployed in a release, we can define a few rules:
 * It's save to change functions and event handlers.
 * Don't remove or rename variables or properties; only add new things.
 * Once you referenced a custom type (a custom script), removing this type will break your script, even if you removed all references to the former.
@@ -248,7 +288,7 @@ More things to consider:
 * If you change default values of variables that have already been initialized, they'll keep their old value. You can't, for example, add new pages by just changing the original property value.
 * OnConfigInit (or OnInit) will not be executed again.
 
-To work around these issues, we already provide an infrastructure for script versioning as part of the ConfigMenu API. For using it, first implement `GetVersion()` to return the current revision of your script. Don't use a variable to hold the version but return a literal number. The default implementation returns 1:
+To work around these issues, we already provide an infrastructure for script versioning as part of the ConfigMenu API. First implement `GetVersion()` to return the current revision of your script. Don't use a variable to hold the version but return a literal number. The default implementation returns 1:
 ```
 ; SCRIPT VERSION
 int function GetVersion()
