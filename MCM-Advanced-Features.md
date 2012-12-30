@@ -193,6 +193,15 @@ $Hello	Hello
 
 Loading translation files from inside BSA file is possible. Languages the game supports are CZECH, ENGLISH, FRENCH, GERMAN, ITALIAN, POLISH, RUSSIAN, SPANISH and JAPANESE. Only the file that matches your current language is loaded; there is no fallback to ENGLISH as default.
 
+For simple words or short sentences, you should follow the convention of naming the key the same as the translated string:
+```
+$Are you sure?	Are you sure?
+```
+For longer strings, rather pick a different key for practical reasons. You should always add a prefix that is unique to your mod in this case, to avoid clashes with other mods:
+```
+$MYMOD_QUESTION1	Are you sure?\nAre you absolutely, positively sure you want to continue?\nDon't say I didn't warn you later!
+```
+
 #### Example
 
 If your mod is named `MyMod.esp`, localize your page names by adding
