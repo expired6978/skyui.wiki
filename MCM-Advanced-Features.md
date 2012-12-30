@@ -199,7 +199,7 @@ $Are you sure?	Are you sure?
 ```
 For longer strings, rather pick a different key for practical reasons. You should always add a prefix that is unique to your mod in this case, to avoid clashes with other mods:
 ```
-$MYMOD_QUESTION1	Are you sure?\nAre you absolutely, positively sure you want to continue?\nDon't say I didn't warn you later!
+$MYMOD_QUESTION1	Are you sure?\nAre you absolutely, positively sure you want to continue??????
 ```
 
 #### Example
