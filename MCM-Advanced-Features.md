@@ -183,6 +183,8 @@ Even without SKSE, you could add your own translations by modifying the original
 
 That's why SKSE adds support to load translations from additional files. For each active mod in the load order, `Data/Interface/Translations/modname_LANGUAGE.txt` is checked for translations, where `modname` is replaced by the name of the mod data file (i.e. `SkyUI_ENGLISH.txt`, if the data file is `SkyUI.esp`). The translation format is the same as described above.
 
+**Important**: The character encoding of the translation files must be UTF16 LE (aka UCS-2 LE) with BOM. Use a text editor like Sublime or Notepad++ to save with this encoding.
+
 Be aware, however, that these translations only work, if the textfield contents match the translation key exactly. Given
 ```
 $Hello	Hello
@@ -190,8 +192,6 @@ $Hello	Hello
 `"$Hello"` results in `"Hello"`, but `"$Hello World"` stays `"$Hello World"`.
 
 Loading translation files from inside BSA file is possible. Languages the game supports are CZECH, ENGLISH, FRENCH, GERMAN, ITALIAN, POLISH, RUSSIAN, SPANISH and JAPANESE. Only the file that matches your current language is loaded; there is no fallback to ENGLISH as default.
-
-**Important**: The character encoding of the translation files must be UTF16 LE (aka UCS-2 LE) with BOM. Use a text editor like Sublime or Notepad++ to save with this encoding.
 
 #### Example
 
