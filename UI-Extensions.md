@@ -1,0 +1,1 @@
+UI Extensions provides menus and widgets to ease user interaction. This article is a test to see what happens if I create a page about it to document what we've learned so far.
